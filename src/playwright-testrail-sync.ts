@@ -18,7 +18,7 @@ import {
   validateTestRailConfig,
   sanitizeForTestRail,
   validateAttachmentFile,
-} from "./testrail-utils";
+} from "./utils";
 
 /**
  * Modern TestRail Reporter implementation
@@ -35,7 +35,7 @@ export class PlaywrightTestRailSync implements Reporter {
   constructor(options: PlaywrightTestRailSyncOptions) {
     this.options = this.mergeWithDefaults(options);
     this.logger = new TestRailLogger(
-      "PlaywrightTestRailSync",
+      "Playwright-TestRail-Sync",
       this.options.logging
     );
     this.state = this.initializeState();

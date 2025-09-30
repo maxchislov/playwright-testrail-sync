@@ -3,7 +3,7 @@
  * Handles creation of reporter instances
  */
 
-import { PlaywrightTestRailSync } from "../playwright-testrail-sync";
+import { PlaywrightTestRailSync } from "../reporter/playwright-testrail-sync";
 import { PlaywrightTestRailSyncOptions } from "../testrail-types";
 import {
   createReporterOptionsFromEnv,

@@ -7,18 +7,18 @@
  * Test logging utilities
  */
 export class TestLogger {
-  private errorLogger: (message: string, ...args: unknown[]) => void;
-  private warnLogger: (message: string, ...args: unknown[]) => void;
-  private infoLogger: (message: string, ...args: unknown[]) => void;
+  private errorLogger: (message: string, ...args: unknown[]) => void
+  private warnLogger: (message: string, ...args: unknown[]) => void
+  private infoLogger: (message: string, ...args: unknown[]) => void
 
   constructor(
     errorLogger: (message: string, ...args: unknown[]) => void,
     warnLogger: (message: string, ...args: unknown[]) => void,
     infoLogger: (message: string, ...args: unknown[]) => void
   ) {
-    this.errorLogger = errorLogger;
-    this.warnLogger = warnLogger;
-    this.infoLogger = infoLogger;
+    this.errorLogger = errorLogger
+    this.warnLogger = warnLogger
+    this.infoLogger = infoLogger
   }
 
   /**
@@ -26,11 +26,11 @@ export class TestLogger {
    */
   logTestExecution(testTitle: string, status: string): void {
     if (status === "failed" || status === "error") {
-      this.errorLogger(`Test Failed: ${testTitle}`);
+      this.errorLogger(`Test Failed: ${testTitle}`)
     } else if (status === "skipped") {
-      this.warnLogger(`Test skipped: ${testTitle}`);
+      this.warnLogger(`Test skipped: ${testTitle}`)
     } else {
-      this.infoLogger(`Test ${status}: ${testTitle}`);
+      this.infoLogger(`Test ${status}: ${testTitle}`)
     }
   }
 
@@ -41,7 +41,7 @@ export class TestLogger {
     action: string,
     details: Record<string, unknown>
   ): void {
-    this.infoLogger(`TestRail ${action}`, details);
+    this.infoLogger(`TestRail ${action}`, details)
   }
 
   /**
@@ -50,9 +50,9 @@ export class TestLogger {
   logConfigValidation(isValid: boolean, errors: string[]): void {
     if (isValid) {
       // Only log validation success in verbose mode
-      this.infoLogger("Configuration validation passed");
+      this.infoLogger("Configuration validation passed")
     } else {
-      this.errorLogger("Configuration validation failed", { errors });
+      this.errorLogger("Configuration validation failed", { errors })
     }
   }
 
@@ -67,7 +67,7 @@ export class TestLogger {
     this.infoLogger(
       `Performance: ${operation} completed in ${duration}ms`,
       details
-    );
+    )
   }
 
   /**
@@ -82,6 +82,6 @@ export class TestLogger {
     this.infoLogger(`Attachment ${operation}: ${filePath}`, {
       size: size ? `${(size / 1024 / 1024).toFixed(2)}MB` : undefined,
       result,
-    });
+    })
   }
 }

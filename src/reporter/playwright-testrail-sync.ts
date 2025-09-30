@@ -1,60 +1,55 @@
 /**
- * Modern TestRail Reporter for Playwright
+ * TestRail Integration for Playwright
  * Comprehensive reporter with advanced features and error handling
  */
 
-import { Reporter, TestCase, TestResult } from "@playwright/test/reporter";
+import { Reporter, TestCase, TestResult } from "@playwright/test/reporter"
 import {
   PlaywrightTestRailSyncOptions,
   TestRailResultData,
   ReporterState,
-} from "../types";
-import { TestRailApiClient } from "../api";
-import { TestRailLogger } from "../logging";
+} from "../types"
+import { TestRailApiClient } from "../api"
+import { TestRailLogger } from "../logging"
 // Import modular components
-import { mergeWithDefaults, initializeState } from "./config";
+import { mergeWithDefaults, initializeState } from "./config"
 import {
   handleTestBegin,
   handleTestEnd,
   handleReporterError,
-} from "./lifecycle";
-import { processTestEnd } from "./lifecycle/test-processing";
-import { uploadAttachmentsToResults } from "./attachments";
-import { uploadResultsToTestRail, getTestResultForCase } from "./integration";
-import { uploadAttachmentsToResult } from "./attachments/attachment-uploader";
+} from "./lifecycle"
+import { processTestEnd } from "./lifecycle/test-processing"
+import { uploadAttachmentsToResults } from "./attachments"
+import { uploadResultsToTestRail, getTestResultForCase } from "./integration"
+import { uploadAttachmentsToResult } from "./attachments/attachment-uploader"
 
 /**
- * Modern TestRail Reporter implementation
+ * TestRail Integration implementation
  */
 export class PlaywrightTestRailSync implements Reporter {
-  private options: PlaywrightTestRailSyncOptions;
-  private logger: TestRailLogger;
-  private apiClient: TestRailApiClient;
-  private state: ReporterState;
-  private testResults: TestRailResultData[] = [];
-  private testAttachments: Array<{ caseId: number; result: TestResult }> = [];
-  private pendingTestEndPromises: Promise<void>[] = [];
+  private options: PlaywrightTestRailSyncOptions
+  private logger: TestRailLogger
+  private apiClient: TestRailApiClient
+  private state: ReporterState
+  private testResults: TestRailResultData[] = []
+  private testAttachments: Array<{ caseId: number; result: TestResult }> = []
+  private pendingTestEndPromises: Promise<void>[] = []
 
   constructor(options: PlaywrightTestRailSyncOptions) {
-    this.options = mergeWithDefaults(options);
+    this.options = mergeWithDefaults(options)
     this.logger = new TestRailLogger(
       "Playwright-TestRail-Sync",
       this.options.logging
-    );
-    this.state = initializeState(this.options);
-    this.apiClient = new TestRailApiClient(this.options.testRail, this.logger);
+    )
+    this.state = initializeState(this.options)
+    this.apiClient = new TestRailApiClient(this.options.testRail, this.logger)
   }
 
   /**
    * Called when test execution begins
    */
   async onBegin(): Promise<void> {
-    await handleTestBegin(
-      this.options,
-      this.state,
-      this.apiClient,
-      this.logger
-    );
+    await handleTestBegin(this.options, this.state, this.apiClient, this.logger)
   }
 
   /**
@@ -63,9 +58,9 @@ export class PlaywrightTestRailSync implements Reporter {
   onTestEnd(test: TestCase, result: TestResult): void {
     // Process test end asynchronously and track the promise
     const testEndPromise = this.processTestEnd(test, result).catch(error => {
-      this.logger.error("Error in processTestEnd", error);
-    });
-    this.pendingTestEndPromises.push(testEndPromise);
+      this.logger.error("Error in processTestEnd", error)
+    })
+    this.pendingTestEndPromises.push(testEndPromise)
   }
 
   private async processTestEnd(
@@ -81,7 +76,7 @@ export class PlaywrightTestRailSync implements Reporter {
       this.testResults,
       this.testAttachments,
       this.state
-    );
+    )
   }
 
   /**
@@ -90,8 +85,8 @@ export class PlaywrightTestRailSync implements Reporter {
   async onEnd(): Promise<void> {
     // Wait for all pending test end operations to complete
     if (this.pendingTestEndPromises.length > 0) {
-      await Promise.all(this.pendingTestEndPromises);
-      this.pendingTestEndPromises = [];
+      await Promise.all(this.pendingTestEndPromises)
+      this.pendingTestEndPromises = []
     }
 
     await handleTestEnd(
@@ -102,14 +97,14 @@ export class PlaywrightTestRailSync implements Reporter {
       this.logger,
       () => this.uploadResultsToTestRail(),
       () => this.uploadAttachmentsToResults()
-    );
+    )
   }
 
   /**
    * Called when an error occurs
    */
   onError(error: any): void {
-    handleReporterError(error, this.state, this.logger);
+    handleReporterError(error, this.state, this.logger)
   }
 
   /**
@@ -123,7 +118,7 @@ export class PlaywrightTestRailSync implements Reporter {
       this.apiClient,
       this.logger,
       this.state
-    );
+    )
   }
 
   /**
@@ -151,6 +146,6 @@ export class PlaywrightTestRailSync implements Reporter {
           this.apiClient,
           this.logger
         )
-    );
+    )
   }
 }

@@ -3,8 +3,8 @@
  * Handles parsing and validation of environment variables
  */
 
-import { parseEnvVar } from "../utils";
-import { TestRailConfig, PlaywrightTestRailSyncOptions } from "../types";
+import { parseEnvVar } from "../utils"
+import { TestRailConfig, PlaywrightTestRailSyncOptions } from "../types"
 
 /**
  * Parse TestRail configuration from environment variables
@@ -20,41 +20,41 @@ export function parseTestRailConfig(): TestRailConfig {
       process.env.TESTRAIL_RUN_NAME ||
       `Test Run - ${new Date().toISOString().split("T")[0]} ${new Date().toLocaleTimeString("en-US", { hour12: false })}`,
     includeAll: parseEnvVar("TESTRAIL_INCLUDE_ALL", true, "boolean"),
-  };
+  }
 
   // Add optional properties only if they exist
-  const runId = parseEnvVar("TESTRAIL_RUN_ID", undefined, "number");
+  const runId = parseEnvVar("TESTRAIL_RUN_ID", undefined, "number")
   if (runId !== undefined) {
-    config.runId = runId;
+    config.runId = runId
   }
 
   const caseIds = process.env.TESTRAIL_CASE_IDS?.split(",")
     .map(id => parseInt(id.trim(), 10))
-    .filter(id => !isNaN(id));
+    .filter(id => !isNaN(id))
   if (caseIds && caseIds.length > 0) {
-    config.caseIds = caseIds;
+    config.caseIds = caseIds
   }
 
-  const milestoneId = parseEnvVar("TESTRAIL_MILESTONE_ID", undefined, "number");
+  const milestoneId = parseEnvVar("TESTRAIL_MILESTONE_ID", undefined, "number")
   if (milestoneId !== undefined) {
-    config.milestoneId = milestoneId;
+    config.milestoneId = milestoneId
   }
 
   const assignedToId = parseEnvVar(
     "TESTRAIL_ASSIGNED_TO_ID",
     undefined,
     "number"
-  );
+  )
   if (assignedToId !== undefined) {
-    config.assignedToId = assignedToId;
+    config.assignedToId = assignedToId
   }
 
-  const refs = process.env.TESTRAIL_REFS;
+  const refs = process.env.TESTRAIL_REFS
   if (refs) {
-    config.refs = refs;
+    config.refs = refs
   }
 
-  return config;
+  return config
 }
 
 /**
@@ -69,7 +69,7 @@ export function parseLoggingConfig(): PlaywrightTestRailSyncOptions["logging"] {
     file: parseEnvVar("TESTRAIL_LOG_FILE", false, "boolean"),
     filePath: process.env.TESTRAIL_LOG_FILE_PATH || "./testrail-reporter.log",
     verbose: parseEnvVar("TESTRAIL_VERBOSE_LOGGING", false, "boolean"),
-  };
+  }
 }
 
 /**
@@ -99,7 +99,7 @@ export function parseAttachmentsConfig(): PlaywrightTestRailSyncOptions["attachm
       "boolean"
     ),
     uploadVideos: parseEnvVar("TESTRAIL_UPLOAD_VIDEOS", false, "boolean"),
-  };
+  }
 }
 
 /**
@@ -110,7 +110,7 @@ export function parseRetryConfig(): PlaywrightTestRailSyncOptions["retry"] {
     enabled: parseEnvVar("TESTRAIL_RETRY_ENABLED", true, "boolean"),
     maxAttempts: parseEnvVar("TESTRAIL_RETRY_MAX_ATTEMPTS", 3, "number"),
     delay: parseEnvVar("TESTRAIL_RETRY_DELAY", 1000, "number"),
-  };
+  }
 }
 
 /**
@@ -121,5 +121,5 @@ export function parseValidationConfig(): PlaywrightTestRailSyncOptions["validati
     strictMode: parseEnvVar("TESTRAIL_STRICT_MODE", true, "boolean"),
     validateCaseIds: parseEnvVar("TESTRAIL_VALIDATE_CASE_IDS", true, "boolean"),
     validateRunId: parseEnvVar("TESTRAIL_VALIDATE_RUN_ID", true, "boolean"),
-  };
+  }
 }

@@ -3,14 +3,14 @@
  * Handles Winston transport creation and management
  */
 
-import winston from "winston";
-import { createConsoleFormat, createFileFormat } from "./formatter";
+import winston from "winston"
+import { createConsoleFormat, createFileFormat } from "./formatter"
 
 export interface TransportOptions {
-  level?: "error" | "warn" | "info" | "debug";
-  console?: boolean;
-  file?: boolean;
-  filePath?: string;
+  level?: "error" | "warn" | "info" | "debug"
+  console?: boolean
+  file?: boolean
+  filePath?: string
 }
 
 /**
@@ -20,7 +20,7 @@ export function createTransports(
   context: string,
   options: TransportOptions
 ): winston.transport[] {
-  const transports: winston.transport[] = [];
+  const transports: winston.transport[] = []
 
   // Console transport
   if (options.console !== false) {
@@ -28,7 +28,7 @@ export function createTransports(
       new winston.transports.Console({
         format: createConsoleFormat(context),
       })
-    );
+    )
   }
 
   // File transport
@@ -38,10 +38,10 @@ export function createTransports(
         filename: options.filePath,
         format: createFileFormat(),
       })
-    );
+    )
   }
 
-  return transports;
+  return transports
 }
 
 /**
@@ -51,11 +51,11 @@ export function createWinstonLogger(
   context: string,
   options: TransportOptions
 ): winston.Logger {
-  const transports = createTransports(context, options);
+  const transports = createTransports(context, options)
 
   return winston.createLogger({
     level: options.level || "info",
     transports,
     exitOnError: false,
-  });
+  })
 }

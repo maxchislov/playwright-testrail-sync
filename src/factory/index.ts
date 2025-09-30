@@ -3,4 +3,4 @@
  * Re-exports all factory-related utilities
  */
 
-export * from "./reporter-factory";
+export * from "./reporter-factory"

@@ -10,6 +10,7 @@ import {
   ReporterState,
 } from "../../testrail-types";
 import { validateTestRailConfig } from "../../utils";
+import { logFinalSummary } from "../config/state-manager";
 
 /**
  * Handle test execution start
@@ -118,6 +119,9 @@ export async function handleTestEnd(
       resultCount: testResults.length,
     });
   }
+
+  // Log final summary
+  logFinalSummary(state, logger, state.config.testRail.host);
 }
 
 /**

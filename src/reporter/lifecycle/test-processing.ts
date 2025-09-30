@@ -13,10 +13,12 @@ import {
 import {
   extractTestCaseIds,
   mapPlaywrightStatusToTestRail,
-  generateTestComment as generateTestCommentUtil,
   sanitizeForTestRail,
 } from "../../utils";
-import { generateTestCommentWithMetadata } from "../integration/result-formatter";
+import {
+  generateTestCommentWithMetadata,
+  formatElapsedTime,
+} from "../integration/result-formatter";
 
 /**
  * Process individual test end
@@ -134,46 +136,4 @@ export async function processTestEnd(
     const errorMessage = error.message || error.error || "Unknown error";
     state.errors.push(`Error processing test ${test.title}: ${errorMessage}`);
   }
-}
-
-/**
- * Generate test comment with metadata
- */
-export function generateTestComment(
-  test: TestCase,
-  result: TestResult
-): string {
-  // Handle skipped tests with a clear comment
-  if (result.status === "skipped") {
-    return "**TEST STATUS:** Skipped | **REASON:** Test was skipped during execution | **STATUS:** Blocked in TestRail";
-  }
-
-  const comment = generateTestCommentUtil(
-    result,
-    true, // include duration
-    true // include error
-  );
-
-  // Only add metadata for failed tests
-  if (result.status === "failed") {
-    const metadata = [
-      `**TEST:** ${test.title}`,
-      `**LOCATION:** ${test.location.file} Line ${test.location.line}, Column ${test.location.column}`,
-    ];
-    return `${comment} | **METADATA:** ${metadata.join(" | ")}`;
-  }
-
-  return comment;
-}
-
-/**
- * Format elapsed time for TestRail
- * TestRail expects elapsed time in seconds as a string
- */
-function formatElapsedTime(duration?: number): string {
-  if (!duration) return "1";
-
-  const totalSeconds = Math.floor(duration / 1000);
-  // Ensure at least 1 second for very fast tests
-  return Math.max(1, totalSeconds).toString();
 }

@@ -60,10 +60,12 @@ export class PlaywrightTestRailSync implements Reporter {
   /**
    * Called when a test ends
    */
-  async onTestEnd(test: TestCase, result: TestResult): Promise<void> {
-    const testEndPromise = this.processTestEnd(test, result);
+  onTestEnd(test: TestCase, result: TestResult): void {
+    // Process test end asynchronously and track the promise
+    const testEndPromise = this.processTestEnd(test, result).catch(error => {
+      this.logger.error("Error in processTestEnd", error);
+    });
     this.pendingTestEndPromises.push(testEndPromise);
-    return testEndPromise;
   }
 
   private async processTestEnd(
@@ -86,6 +88,12 @@ export class PlaywrightTestRailSync implements Reporter {
    * Called when test execution ends
    */
   async onEnd(): Promise<void> {
+    // Wait for all pending test end operations to complete
+    if (this.pendingTestEndPromises.length > 0) {
+      await Promise.all(this.pendingTestEndPromises);
+      this.pendingTestEndPromises = [];
+    }
+
     await handleTestEnd(
       this.state,
       this.testResults,

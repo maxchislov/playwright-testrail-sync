@@ -4,7 +4,7 @@
  */
 
 import { TestCase, TestResult } from "@playwright/test/reporter";
-import { PlaywrightTestRailSync } from "../playwright-testrail-sync";
+import { PlaywrightTestRailSync } from "../reporter/playwright-testrail-sync";
 import { createReporterFromEnvironment } from "../factory";
 
 /**

@@ -1,25 +1,27 @@
 /**
- * Modern TestRail API Client
- * Provides comprehensive API integration with proper error handling and logging
+ * TestRail HTTP Client
+ * Core HTTP client for TestRail API operations
  */
 
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
-import FormData from "form-data";
 import {
   TestRailConfig,
   TestRailRun,
   TestRailResult,
   TestRailResultData,
-  TestRailAttachment,
   TestRailCase,
-  TestRailApiError,
   HttpClient,
-} from "./testrail-types";
-import { TestRailLogger } from "./testrail-logger";
-import { retryWithBackoff } from "./utils";
+} from "../testrail-types";
+import { TestRailLogger } from "../testrail-logger";
+import { retryWithBackoff } from "../utils";
+import { handleApiError } from "./error-handler";
+import {
+  addAttachmentToResult,
+  addAttachmentToCase,
+} from "./attachment-handler";
 
 /**
- * Modern TestRail API client implementation
+ * Modern TestRail HTTP client implementation
  */
 export class TestRailApiClient implements HttpClient {
   private axios: AxiosInstance;
@@ -87,36 +89,11 @@ export class TestRailApiClient implements HttpClient {
       },
       error => {
         // Don't log internal API errors - they're handled by the caller
-        return Promise.reject(this.handleApiError(error));
+        return Promise.reject(handleApiError(error));
       }
     );
 
     return instance;
-  }
-
-  private handleApiError(error: any): TestRailApiError {
-    if (error.response) {
-      return {
-        error: error.response.data?.error || "API Error",
-        details: error.response.data?.details || error.response.statusText,
-        status: error.response.status,
-        response: error.response.data,
-      };
-    } else if (error.request) {
-      return {
-        error: "Network Error",
-        details: "No response received from TestRail API",
-        status: 0,
-        response: error.request,
-      };
-    } else {
-      return {
-        error: "Request Error",
-        details: error.message,
-        status: 0,
-        response: null,
-      };
-    }
   }
 
   async get<T>(url: string, headers?: Record<string, string>): Promise<T> {
@@ -280,69 +257,14 @@ export class TestRailApiClient implements HttpClient {
     resultId: number,
     filePath: string,
     fileName?: string
-  ): Promise<TestRailAttachment> {
-    this.logger.verboseAttachment("Attachment Adding to result", {
+  ) {
+    return addAttachmentToResult(
       resultId,
       filePath,
-    });
-
-    try {
-      const fs = await import("fs/promises");
-      const fileBuffer = await fs.readFile(filePath);
-
-      const formData = new FormData();
-
-      // Generate proper filename with extension
-      let finalFileName = fileName;
-      if (!finalFileName) {
-        const pathParts = filePath.split("/");
-        const originalName = pathParts[pathParts.length - 1] || "attachment";
-        const extension = filePath.split(".").pop();
-        finalFileName = originalName.includes(".")
-          ? originalName
-          : `${originalName}.${extension}`;
-      } else if (!finalFileName.includes(".")) {
-        // If fileName is provided but has no extension, add it from filePath
-        const extension = filePath.split(".").pop();
-        finalFileName = `${finalFileName}.${extension}`;
-      }
-
-      formData.append("attachment", fileBuffer, {
-        filename: finalFileName || "attachment",
-        contentType: this.getContentType(filePath),
-      });
-
-      this.logger.verboseApiCall("Making POST request to TestRail", {
-        url: `/add_attachment_to_result/${resultId}`,
-        resultId,
-        filePath,
-        fileName: finalFileName,
-        fileSize: fileBuffer.length,
-      });
-
-      const attachment = await this.postFormData<TestRailAttachment>(
-        `/add_attachment_to_result/${resultId}`,
-        formData
-      );
-
-      this.logger.verboseApiCall("TestRail POST response received", {
-        resultId,
-        attachmentId: attachment.id,
-        status: "success",
-      });
-
-      this.logger.verboseAttachment("Attachment Added to result successfully", {
-        attachmentId: attachment.id,
-        resultId,
-        filePath,
-        size: `${(fileBuffer.length / 1024 / 1024).toFixed(2)}MB`,
-      });
-
-      return attachment;
-    } catch (error: any) {
-      this.logger.error("Failed to add attachment to result", error);
-      throw error;
-    }
+      fileName,
+      this,
+      this.logger
+    );
   }
 
   /**
@@ -352,55 +274,8 @@ export class TestRailApiClient implements HttpClient {
     caseId: number,
     filePath: string,
     fileName?: string
-  ): Promise<TestRailAttachment> {
-    this.logger.verboseAttachment("Attachment Adding to case", {
-      caseId,
-      filePath,
-    });
-
-    try {
-      const fs = await import("fs/promises");
-      const fileBuffer = await fs.readFile(filePath);
-
-      const formData = new FormData();
-
-      // Generate proper filename with extension
-      let finalFileName = fileName;
-      if (!finalFileName) {
-        const pathParts = filePath.split("/");
-        const originalName = pathParts[pathParts.length - 1] || "attachment";
-        const extension = filePath.split(".").pop();
-        finalFileName = originalName.includes(".")
-          ? originalName
-          : `${originalName}.${extension}`;
-      } else if (!finalFileName.includes(".")) {
-        // If fileName is provided but has no extension, add it from filePath
-        const extension = filePath.split(".").pop();
-        finalFileName = `${finalFileName}.${extension}`;
-      }
-
-      formData.append("attachment", fileBuffer, {
-        filename: finalFileName || "attachment",
-        contentType: this.getContentType(filePath),
-      });
-
-      const attachment = await this.postFormData<TestRailAttachment>(
-        `/add_attachment_to_case/${caseId}`,
-        formData
-      );
-
-      this.logger.verboseAttachment("Attachment Added to case successfully", {
-        attachmentId: attachment.id,
-        caseId,
-        filePath,
-        size: `${(fileBuffer.length / 1024 / 1024).toFixed(2)}MB`,
-      });
-
-      return attachment;
-    } catch (error: any) {
-      this.logger.error("Failed to add attachment to case", error);
-      throw error;
-    }
+  ) {
+    return addAttachmentToCase(caseId, filePath, fileName, this, this.logger);
   }
 
   /**
@@ -443,27 +318,6 @@ export class TestRailApiClient implements HttpClient {
       this.logger.error("Connection validation failed", error);
       return false;
     }
-  }
-
-  /**
-   * Get content type based on file extension
-   */
-  private getContentType(filePath: string): string {
-    const extension = filePath.split(".").pop()?.toLowerCase();
-
-    const contentTypes: Record<string, string> = {
-      png: "image/png",
-      jpg: "image/jpeg",
-      jpeg: "image/jpeg",
-      gif: "image/gif",
-      txt: "text/plain",
-      log: "text/plain",
-      json: "application/json",
-      xml: "application/xml",
-      pdf: "application/pdf",
-    };
-
-    return contentTypes[extension || ""] || "application/octet-stream";
   }
 
   /**

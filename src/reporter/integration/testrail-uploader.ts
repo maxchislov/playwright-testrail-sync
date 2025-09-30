@@ -3,7 +3,7 @@
  * Handles TestRail API upload operations
  */
 
-import { TestRailApiClient } from "../../testrail-api-client";
+import { TestRailApiClient } from "../../api";
 import { TestRailLogger } from "../../testrail-logger";
 import {
   PlaywrightTestRailSyncOptions,

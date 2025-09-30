@@ -20,7 +20,7 @@ export * from "./config";
 
 // Core classes and types
 export { PlaywrightTestRailSync } from "./reporter/playwright-testrail-sync";
-export { TestRailApiClient } from "./testrail-api-client";
+export { TestRailApiClient } from "./api";
 export { TestRailLogger } from "./testrail-logger";
 export * from "./testrail-types";
 export * from "./utils";

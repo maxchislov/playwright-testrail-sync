@@ -10,20 +10,20 @@ export {
   createReporterWithTestRailConfig,
   createReporterWithLoggingConfig,
   createReporterWithAttachmentsConfig,
-} from "./factory";
+} from "./factory"
 
 // Playwright compatibility wrapper
-export { TestRailReporter } from "./compatibility";
+export { TestRailReporter } from "./compatibility"
 
 // Configuration utilities
-export * from "./config";
+export * from "./config"
 
 // Core classes and types
-export { PlaywrightTestRailSync } from "./reporter/playwright-testrail-sync";
-export { TestRailApiClient } from "./api";
-export { TestRailLogger } from "./logging";
-export * from "./types";
-export * from "./utils";
+export { PlaywrightTestRailSync } from "./reporter/playwright-testrail-sync"
+export { TestRailApiClient } from "./api"
+export { TestRailLogger } from "./logging"
+export * from "./types"
+export * from "./utils"
 
 // Default export for Playwright compatibility
-export { TestRailReporter as default } from "./compatibility";
+export { TestRailReporter as default } from "./compatibility"

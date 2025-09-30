@@ -1,0 +1,83 @@
+{
+  "name": "playwright-testrail-sync",
+  "version": "1.0.0",
+  "description": "Modern TypeScript TestRail reporter for Playwright with comprehensive logging and error handling",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "clean": "rimraf dist",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "format": "prettier --write src/**/*.ts",
+    "format:check": "prettier --check src/**/*.ts",
+    "prepublishOnly": "npm run clean && npm run build",
+    "dev": "ts-node src/index.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maximchislov/playwright-testrail-sync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/maximchislov/playwright-testrail-sync/issues"
+  },
+  "homepage": "https://github.com/maximchislov/playwright-testrail-sync#readme",
+  "keywords": [
+    "playwright",
+    "testrail",
+    "report",
+    "sync",
+    "typescript",
+    "testing",
+    "automation",
+    "ci-cd",
+    "e2e",
+    "integration",
+    "test-management",
+    "quality-assurance",
+    "test-results",
+    "test-reporting",
+    "test-automation",
+    "browser-testing",
+    "end-to-end-testing",
+    "test-sync",
+    "testrail-integration",
+    "playwright-reporter"
+  ],
+  "author": "Maxim Chislov <maxchisl@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "@playwright/test": ">=1.40.0",
+    "axios": "^1.6.0",
+    "form-data": "^4.0.0",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "eslint": "^9.36.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.0.0",
+    "prettier": "^3.0.0",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

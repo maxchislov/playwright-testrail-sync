@@ -11,7 +11,7 @@ import {
   TestRailResultData,
   TestRailCase,
   HttpClient,
-} from "../testrail-types";
+} from "../types";
 import { TestRailLogger } from "../logging";
 import { retryWithBackoff } from "../utils";
 import { handleApiError } from "./error-handler";

@@ -3,7 +3,7 @@
  * Handles attachment validation and filtering
  */
 
-import { PlaywrightTestRailSyncOptions } from "../../testrail-types";
+import { PlaywrightTestRailSyncOptions } from "../../types";
 import { validateAttachmentFile } from "../../utils";
 
 /**

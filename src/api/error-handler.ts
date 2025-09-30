@@ -3,7 +3,7 @@
  * Handles TestRail API error processing and transformation
  */
 
-import { TestRailApiError } from "../testrail-types";
+import { TestRailApiError } from "../types";
 
 /**
  * Handle and transform API errors

@@ -4,7 +4,7 @@
  */
 
 import winston from "winston";
-import { Logger } from "../testrail-types";
+import { Logger } from "../types";
 import { VerboseHandler } from "./verbose-handler";
 import { ApiLogger } from "./api-logger";
 import { TestLogger } from "./test-reporter";

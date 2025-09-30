@@ -22,7 +22,7 @@ export * from "./config";
 export { PlaywrightTestRailSync } from "./reporter/playwright-testrail-sync";
 export { TestRailApiClient } from "./api";
 export { TestRailLogger } from "./logging";
-export * from "./testrail-types";
+export * from "./types";
 export * from "./utils";
 
 // Default export for Playwright compatibility

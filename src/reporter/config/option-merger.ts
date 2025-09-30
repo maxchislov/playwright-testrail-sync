@@ -3,7 +3,7 @@
  * Handles merging user options with defaults
  */
 
-import { PlaywrightTestRailSyncOptions } from "../../testrail-types";
+import { PlaywrightTestRailSyncOptions } from "../../types";
 
 /**
  * Merge options with defaults

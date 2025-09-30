@@ -4,7 +4,7 @@
  */
 
 import { PlaywrightTestRailSync } from "../reporter/playwright-testrail-sync";
-import { PlaywrightTestRailSyncOptions } from "../testrail-types";
+import { PlaywrightTestRailSyncOptions } from "../types";
 import {
   createReporterOptionsFromEnv,
   createReporterOptionsWithTestRailConfig,

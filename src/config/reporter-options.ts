@@ -3,7 +3,7 @@
  * Handles creation of reporter options from configuration
  */
 
-import { PlaywrightTestRailSyncOptions } from "../testrail-types";
+import { PlaywrightTestRailSyncOptions } from "../types";
 import {
   parseTestRailConfig,
   parseLoggingConfig,

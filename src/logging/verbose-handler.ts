@@ -7,15 +7,15 @@
  * Verbose logging handler
  */
 export class VerboseHandler {
-  private isVerbose: boolean;
-  private infoLogger: (message: string, meta?: Record<string, unknown>) => void;
+  private isVerbose: boolean
+  private infoLogger: (message: string, meta?: Record<string, unknown>) => void
 
   constructor(
     isVerbose: boolean,
     infoLogger: (message: string, meta?: Record<string, unknown>) => void
   ) {
-    this.isVerbose = isVerbose;
-    this.infoLogger = infoLogger;
+    this.isVerbose = isVerbose
+    this.infoLogger = infoLogger
   }
 
   /**
@@ -23,7 +23,7 @@ export class VerboseHandler {
    */
   logVerbose(message: string, meta?: Record<string, unknown>): void {
     if (this.isVerbose) {
-      this.infoLogger(message, meta);
+      this.infoLogger(message, meta)
     }
   }
 
@@ -31,20 +31,20 @@ export class VerboseHandler {
    * Smart logging - only shows detailed logs when verbose is enabled
    */
   verbose(message: string, meta?: Record<string, unknown>): void {
-    this.logVerbose(message, meta);
+    this.logVerbose(message, meta)
   }
 
   /**
    * Smart logging for API calls - only shows in verbose mode
    */
   verboseApiCall(message: string, meta?: Record<string, unknown>): void {
-    this.logVerbose(message, meta);
+    this.logVerbose(message, meta)
   }
 
   /**
    * Smart logging for attachment operations - only shows in verbose mode
    */
   verboseAttachment(message: string, meta?: Record<string, unknown>): void {
-    this.logVerbose(message, meta);
+    this.logVerbose(message, meta)
   }
 }

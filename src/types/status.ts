@@ -30,4 +30,4 @@ export const PLAYWRIGHT_TO_TESTRAIL_STATUS: Record<string, number> = {
   skipped: 1, // Not used - skipped tests are ignored
   timedOut: 5, // TestRailStatus.FAILED
   interrupted: 5, // TestRailStatus.FAILED
-} as const;
+} as const

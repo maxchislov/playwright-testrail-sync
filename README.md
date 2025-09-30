@@ -1,6 +1,6 @@
 # playwright-testrail-sync
 
-playwright-testrail-sync is a modern TypeScript reporter for Playwright Test that seamlessly integrates with TestRail. The reporter automatically creates TestRail Runs and adds test results by matching test case IDs, with comprehensive logging and error handling.
+playwright-testrail-sync is a flexible TypeScript reporter for Playwright Test that seamlessly integrates with TestRail. The reporter automatically creates TestRail Runs and adds test results by matching test case IDs, featuring clean logging, automatic screenshot and video uploads, and comprehensive error handling.
 
 ## Installation
 

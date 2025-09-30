@@ -3,39 +3,39 @@
  * Provides comprehensive logging with multiple outputs and levels
  */
 
-import winston from "winston";
-import { Logger } from "../types";
-import { VerboseHandler } from "./verbose-handler";
-import { ApiLogger } from "./api-logger";
-import { TestLogger } from "./test-reporter";
-import { createWinstonLogger, TransportOptions } from "./transport-manager";
+import winston from "winston"
+import { Logger } from "../types"
+import { VerboseHandler } from "./verbose-handler"
+import { ApiLogger } from "./api-logger"
+import { TestLogger } from "./test-reporter"
+import { createWinstonLogger, TransportOptions } from "./transport-manager"
 
 /**
  * TestRail logger implementation with Winston
  * Supports multiple transports and log levels
  */
 export class TestRailLogger implements Logger {
-  private logger: winston.Logger;
-  private context: string;
-  private verboseHandler: VerboseHandler;
-  private apiLogger: ApiLogger;
-  private testLogger: TestLogger;
+  private logger: winston.Logger
+  private context: string
+  private verboseHandler: VerboseHandler
+  private apiLogger: ApiLogger
+  private testLogger: TestLogger
 
   constructor(
     context: string = "Playwright-TestRail-Sync",
     options: TransportOptions & { verbose?: boolean } = {}
   ) {
-    this.context = context;
-    this.logger = createWinstonLogger(context, options);
+    this.context = context
+    this.logger = createWinstonLogger(context, options)
     this.verboseHandler = new VerboseHandler(
       options.verbose ?? false,
       (message: string, meta?: Record<string, unknown>) =>
         this.logger.info(message, meta)
-    );
+    )
     this.apiLogger = new ApiLogger(
       (message: string, meta?: Record<string, unknown>) =>
         this.logger.debug(message, meta)
-    );
+    )
     this.testLogger = new TestLogger(
       (message: string, ...args: unknown[]) =>
         this.logger.error(message, ...args),
@@ -43,24 +43,24 @@ export class TestRailLogger implements Logger {
         this.logger.warn(message, ...args),
       (message: string, ...args: unknown[]) =>
         this.logger.info(message, ...args)
-    );
+    )
   }
 
   // Core logging methods
   error(message: string, ...args: unknown[]): void {
-    this.logger.error(message, ...args);
+    this.logger.error(message, ...args)
   }
 
   warn(message: string, ...args: unknown[]): void {
-    this.logger.warn(message, ...args);
+    this.logger.warn(message, ...args)
   }
 
   info(message: string, ...args: unknown[]): void {
-    this.logger.info(message, ...args);
+    this.logger.info(message, ...args)
   }
 
   debug(message: string, ...args: unknown[]): void {
-    this.logger.debug(message, ...args);
+    this.logger.debug(message, ...args)
   }
 
   // API logging methods
@@ -70,7 +70,7 @@ export class TestRailLogger implements Logger {
     headers?: Record<string, string>,
     body?: unknown
   ): void {
-    this.apiLogger.logApiRequest(method, url, headers, body);
+    this.apiLogger.logApiRequest(method, url, headers, body)
   }
 
   logApiResponse(
@@ -79,23 +79,23 @@ export class TestRailLogger implements Logger {
     data?: unknown,
     duration?: number
   ): void {
-    this.apiLogger.logApiResponse(status, statusText, data, duration);
+    this.apiLogger.logApiResponse(status, statusText, data, duration)
   }
 
   // Test logging methods
   logTestExecution(testTitle: string, status: string): void {
-    this.testLogger.logTestExecution(testTitle, status);
+    this.testLogger.logTestExecution(testTitle, status)
   }
 
   logTestRailIntegration(
     action: string,
     details: Record<string, unknown>
   ): void {
-    this.testLogger.logTestRailIntegration(action, details);
+    this.testLogger.logTestRailIntegration(action, details)
   }
 
   logConfigValidation(isValid: boolean, errors: string[]): void {
-    this.testLogger.logConfigValidation(isValid, errors);
+    this.testLogger.logConfigValidation(isValid, errors)
   }
 
   logPerformance(
@@ -103,7 +103,7 @@ export class TestRailLogger implements Logger {
     duration: number,
     details?: Record<string, unknown>
   ): void {
-    this.testLogger.logPerformance(operation, duration, details);
+    this.testLogger.logPerformance(operation, duration, details)
   }
 
   logAttachment(
@@ -112,29 +112,29 @@ export class TestRailLogger implements Logger {
     size?: number,
     result?: Record<string, unknown>
   ): void {
-    this.testLogger.logAttachment(operation, filePath, size, result);
+    this.testLogger.logAttachment(operation, filePath, size, result)
   }
 
   // Verbose logging methods
   verbose(message: string, meta?: Record<string, unknown>): void {
-    this.verboseHandler.verbose(message, meta);
+    this.verboseHandler.verbose(message, meta)
   }
 
   verboseApiCall(message: string, meta?: Record<string, unknown>): void {
-    this.verboseHandler.verboseApiCall(message, meta);
+    this.verboseHandler.verboseApiCall(message, meta)
   }
 
   verboseAttachment(message: string, meta?: Record<string, unknown>): void {
-    this.verboseHandler.verboseAttachment(message, meta);
+    this.verboseHandler.verboseAttachment(message, meta)
   }
 
   // Utility methods
   child(additionalContext: string): TestRailLogger {
-    return new TestRailLogger(`${this.context}:${additionalContext}`);
+    return new TestRailLogger(`${this.context}:${additionalContext}`)
   }
 }
 
 /**
  * Default logger instance
  */
-export const defaultLogger = new TestRailLogger();
+export const defaultLogger = new TestRailLogger()

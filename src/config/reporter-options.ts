@@ -3,14 +3,14 @@
  * Handles creation of reporter options from configuration
  */
 
-import { PlaywrightTestRailSyncOptions } from "../types";
+import { PlaywrightTestRailSyncOptions } from "../types"
 import {
   parseTestRailConfig,
   parseLoggingConfig,
   parseAttachmentsConfig,
   parseRetryConfig,
   parseValidationConfig,
-} from "./env-parser";
+} from "./env-parser"
 
 /**
  * Create reporter options from environment variables
@@ -18,29 +18,29 @@ import {
 export function createReporterOptionsFromEnv(): PlaywrightTestRailSyncOptions {
   const options: PlaywrightTestRailSyncOptions = {
     testRail: parseTestRailConfig(),
-  };
+  }
 
-  const logging = parseLoggingConfig();
+  const logging = parseLoggingConfig()
   if (logging) {
-    options.logging = logging;
+    options.logging = logging
   }
 
-  const attachments = parseAttachmentsConfig();
+  const attachments = parseAttachmentsConfig()
   if (attachments) {
-    options.attachments = attachments;
+    options.attachments = attachments
   }
 
-  const retry = parseRetryConfig();
+  const retry = parseRetryConfig()
   if (retry) {
-    options.retry = retry;
+    options.retry = retry
   }
 
-  const validation = parseValidationConfig();
+  const validation = parseValidationConfig()
   if (validation) {
-    options.validation = validation;
+    options.validation = validation
   }
 
-  return options;
+  return options
 }
 
 /**
@@ -51,29 +51,29 @@ export function createReporterOptionsWithTestRailConfig(
 ): PlaywrightTestRailSyncOptions {
   const options: PlaywrightTestRailSyncOptions = {
     testRail: testRailConfig,
-  };
+  }
 
-  const logging = parseLoggingConfig();
+  const logging = parseLoggingConfig()
   if (logging) {
-    options.logging = logging;
+    options.logging = logging
   }
 
-  const attachments = parseAttachmentsConfig();
+  const attachments = parseAttachmentsConfig()
   if (attachments) {
-    options.attachments = attachments;
+    options.attachments = attachments
   }
 
-  const retry = parseRetryConfig();
+  const retry = parseRetryConfig()
   if (retry) {
-    options.retry = retry;
+    options.retry = retry
   }
 
-  const validation = parseValidationConfig();
+  const validation = parseValidationConfig()
   if (validation) {
-    options.validation = validation;
+    options.validation = validation
   }
 
-  return options;
+  return options
 }
 
 /**
@@ -85,24 +85,24 @@ export function createReporterOptionsWithLoggingConfig(
   const options: PlaywrightTestRailSyncOptions = {
     testRail: parseTestRailConfig(),
     logging: loggingConfig,
-  };
+  }
 
-  const attachments = parseAttachmentsConfig();
+  const attachments = parseAttachmentsConfig()
   if (attachments) {
-    options.attachments = attachments;
+    options.attachments = attachments
   }
 
-  const retry = parseRetryConfig();
+  const retry = parseRetryConfig()
   if (retry) {
-    options.retry = retry;
+    options.retry = retry
   }
 
-  const validation = parseValidationConfig();
+  const validation = parseValidationConfig()
   if (validation) {
-    options.validation = validation;
+    options.validation = validation
   }
 
-  return options;
+  return options
 }
 
 /**
@@ -114,22 +114,22 @@ export function createReporterOptionsWithAttachmentsConfig(
   const options: PlaywrightTestRailSyncOptions = {
     testRail: parseTestRailConfig(),
     attachments: attachmentsConfig,
-  };
+  }
 
-  const logging = parseLoggingConfig();
+  const logging = parseLoggingConfig()
   if (logging) {
-    options.logging = logging;
+    options.logging = logging
   }
 
-  const retry = parseRetryConfig();
+  const retry = parseRetryConfig()
   if (retry) {
-    options.retry = retry;
+    options.retry = retry
   }
 
-  const validation = parseValidationConfig();
+  const validation = parseValidationConfig()
   if (validation) {
-    options.validation = validation;
+    options.validation = validation
   }
 
-  return options;
+  return options
 }

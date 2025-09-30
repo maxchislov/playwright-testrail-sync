@@ -3,21 +3,21 @@
  * Handles creation of reporter instances
  */
 
-import { PlaywrightTestRailSync } from "../reporter/playwright-testrail-sync";
-import { PlaywrightTestRailSyncOptions } from "../types";
+import { PlaywrightTestRailSync } from "../reporter/playwright-testrail-sync"
+import { PlaywrightTestRailSyncOptions } from "../types"
 import {
   createReporterOptionsFromEnv,
   createReporterOptionsWithTestRailConfig,
   createReporterOptionsWithLoggingConfig,
   createReporterOptionsWithAttachmentsConfig,
-} from "../config";
+} from "../config"
 
 /**
  * Create reporter instance with environment-based configuration
  */
 export function createReporterFromEnvironment(): PlaywrightTestRailSync {
-  const options = createReporterOptionsFromEnv();
-  return new PlaywrightTestRailSync(options);
+  const options = createReporterOptionsFromEnv()
+  return new PlaywrightTestRailSync(options)
 }
 
 /**
@@ -26,7 +26,7 @@ export function createReporterFromEnvironment(): PlaywrightTestRailSync {
 export function createReporterWithOptions(
   options: PlaywrightTestRailSyncOptions
 ): PlaywrightTestRailSync {
-  return new PlaywrightTestRailSync(options);
+  return new PlaywrightTestRailSync(options)
 }
 
 /**
@@ -35,8 +35,8 @@ export function createReporterWithOptions(
 export function createReporterWithTestRailConfig(
   testRailConfig: any
 ): PlaywrightTestRailSync {
-  const options = createReporterOptionsWithTestRailConfig(testRailConfig);
-  return new PlaywrightTestRailSync(options);
+  const options = createReporterOptionsWithTestRailConfig(testRailConfig)
+  return new PlaywrightTestRailSync(options)
 }
 
 /**
@@ -45,8 +45,8 @@ export function createReporterWithTestRailConfig(
 export function createReporterWithLoggingConfig(
   loggingConfig: any
 ): PlaywrightTestRailSync {
-  const options = createReporterOptionsWithLoggingConfig(loggingConfig);
-  return new PlaywrightTestRailSync(options);
+  const options = createReporterOptionsWithLoggingConfig(loggingConfig)
+  return new PlaywrightTestRailSync(options)
 }
 
 /**
@@ -55,6 +55,6 @@ export function createReporterWithLoggingConfig(
 export function createReporterWithAttachmentsConfig(
   attachmentsConfig: any
 ): PlaywrightTestRailSync {
-  const options = createReporterOptionsWithAttachmentsConfig(attachmentsConfig);
-  return new PlaywrightTestRailSync(options);
+  const options = createReporterOptionsWithAttachmentsConfig(attachmentsConfig)
+  return new PlaywrightTestRailSync(options)
 }

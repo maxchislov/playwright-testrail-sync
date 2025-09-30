@@ -3,21 +3,18 @@
  * Handles API-specific logging operations
  */
 
-import { sanitizeHeaders } from "./formatter";
+import { sanitizeHeaders } from "./formatter"
 
 /**
  * API logging utilities
  */
 export class ApiLogger {
-  private debugLogger: (
-    message: string,
-    meta?: Record<string, unknown>
-  ) => void;
+  private debugLogger: (message: string, meta?: Record<string, unknown>) => void
 
   constructor(
     debugLogger: (message: string, meta?: Record<string, unknown>) => void
   ) {
-    this.debugLogger = debugLogger;
+    this.debugLogger = debugLogger
   }
 
   /**
@@ -32,7 +29,7 @@ export class ApiLogger {
     this.debugLogger(`API Request: ${method} ${url}`, {
       headers: sanitizeHeaders(headers),
       body: body ? JSON.stringify(body, null, 2) : undefined,
-    });
+    })
   }
 
   /**
@@ -47,6 +44,6 @@ export class ApiLogger {
     this.debugLogger(`API Response: ${status} ${statusText}`, {
       data: data ? JSON.stringify(data, null, 2) : undefined,
       duration: duration ? `${duration}ms` : undefined,
-    });
+    })
   }
 }

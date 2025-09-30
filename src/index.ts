@@ -1,5 +1,5 @@
 /**
- * Modern TestRail Reporter for Playwright
+ * TestRail Integration for Playwright
  * Main entry point and configuration
  */
 

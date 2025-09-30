@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2025-01-30
 
 ### Added
-- Modern TypeScript integration for Playwright and TestRail
+- TestRail Integration for Playwright
 - Automatic TestRail run creation and test result synchronization
 - Test case ID extraction from test titles (C12345 format)
 - Attachment upload support (screenshots, logs, videos)

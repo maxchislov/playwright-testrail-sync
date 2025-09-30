@@ -3,7 +3,7 @@
  * Core HTTP client for TestRail API operations
  */
 
-import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
+import axios, { AxiosInstance, AxiosRequestConfig } from "axios"
 import {
   TestRailConfig,
   TestRailRun,
@@ -11,27 +11,27 @@ import {
   TestRailResultData,
   TestRailCase,
   HttpClient,
-} from "../types";
-import { TestRailLogger } from "../logging";
-import { retryWithBackoff } from "../utils";
-import { handleApiError } from "./error-handler";
+} from "../types"
+import { TestRailLogger } from "../logging"
+import { retryWithBackoff } from "../utils"
+import { handleApiError } from "./error-handler"
 import {
   addAttachmentToResult,
   addAttachmentToCase,
-} from "./attachment-handler";
+} from "./attachment-handler"
 
 /**
- * Modern TestRail HTTP client implementation
+ * TestRail HTTP client implementation
  */
 export class TestRailApiClient implements HttpClient {
-  private axios: AxiosInstance;
-  private config: TestRailConfig;
-  private logger: TestRailLogger;
+  private axios: AxiosInstance
+  private config: TestRailConfig
+  private logger: TestRailLogger
 
   constructor(config: TestRailConfig, logger: TestRailLogger) {
-    this.config = config;
-    this.logger = logger;
-    this.axios = this.createAxiosInstance();
+    this.config = config
+    this.logger = logger
+    this.axios = this.createAxiosInstance()
   }
 
   private createAxiosInstance(): AxiosInstance {
@@ -46,7 +46,7 @@ export class TestRailApiClient implements HttpClient {
         username: this.config.username,
         password: this.config.password,
       },
-    });
+    })
 
     // Request interceptor for logging
     instance.interceptors.request.use(
@@ -56,14 +56,14 @@ export class TestRailApiClient implements HttpClient {
           config.url || "",
           config.headers as Record<string, string>,
           config.data
-        );
-        return config;
+        )
+        return config
       },
       error => {
-        this.logger.error("Request interceptor error", error);
-        return Promise.reject(error);
+        this.logger.error("Request interceptor error", error)
+        return Promise.reject(error)
       }
-    );
+    )
 
     // Response interceptor for logging
     instance.interceptors.response.use(
@@ -73,7 +73,7 @@ export class TestRailApiClient implements HttpClient {
           response.statusText,
           response.data,
           (response.config as any).metadata?.duration
-        );
+        )
 
         // Additional logging for attachment uploads
         if (response.config.url?.includes("add_attachment_to_result")) {
@@ -82,18 +82,18 @@ export class TestRailApiClient implements HttpClient {
             statusText: response.statusText,
             url: response.config.url,
             data: response.data,
-          });
+          })
         }
 
-        return response;
+        return response
       },
       error => {
         // Don't log internal API errors - they're handled by the caller
-        return Promise.reject(handleApiError(error));
+        return Promise.reject(handleApiError(error))
       }
-    );
+    )
 
-    return instance;
+    return instance
   }
 
   async get<T>(url: string, headers?: Record<string, string>): Promise<T> {
@@ -101,10 +101,10 @@ export class TestRailApiClient implements HttpClient {
       method: "GET",
       url,
       headers: { ...headers },
-    };
+    }
 
-    const response = await this.axios.request<T>(config);
-    return response.data;
+    const response = await this.axios.request<T>(config)
+    return response.data
   }
 
   async post<T>(
@@ -117,10 +117,10 @@ export class TestRailApiClient implements HttpClient {
       url,
       data,
       headers: { ...headers },
-    };
+    }
 
-    const response = await this.axios.request<T>(config);
-    return response.data;
+    const response = await this.axios.request<T>(config)
+    return response.data
   }
 
   async postFormData<T>(
@@ -136,10 +136,10 @@ export class TestRailApiClient implements HttpClient {
         ...formData.getHeaders(),
         ...headers,
       },
-    };
+    }
 
-    const response = await this.axios.request<T>(config);
-    return response.data;
+    const response = await this.axios.request<T>(config)
+    return response.data
   }
 
   /**
@@ -150,51 +150,52 @@ export class TestRailApiClient implements HttpClient {
       projectId: config.projectId,
       suiteId: config.suiteId,
       name: config.runName,
-    });
+    })
 
     const runData = {
       name:
         config.runName || `Playwright Test Run - ${new Date().toISOString()}`,
-      description: "Automated test run created by Modern TestRail Reporter",
+      description:
+        "Automated test run created by TestRail Integration for Playwright",
       suite_id: config.suiteId,
       include_all: config.includeAll !== false,
       case_ids: config.caseIds,
       milestone_id: config.milestoneId,
       assignedto_id: config.assignedToId,
       refs: config.refs,
-    };
+    }
 
     try {
       const run = await this.post<TestRailRun>(
         `/add_run/${config.projectId}`,
         runData
-      );
+      )
       this.logger.verboseApiCall("TestRail Run created successfully", {
         runId: run.id,
         name: run.name,
         url: `${this.config.host}/index.php?/runs/view/${run.id}`,
-      });
-      return run;
+      })
+      return run
     } catch (error: any) {
-      this.logger.verboseApiCall("Failed to create TestRail run", error);
+      this.logger.verboseApiCall("Failed to create TestRail run", error)
 
       // Provide more specific error messages for common issues
       const errorMessage =
-        error.message || error.error || error.response?.data?.error || "";
+        error.message || error.error || error.response?.data?.error || ""
       if (errorMessage.includes("suite") || errorMessage.includes("Suite")) {
         throw new Error(
           `Invalid TestRail suite ID: ${config.suiteId}. Please check if the suite exists in your TestRail project.`
-        );
+        )
       } else if (
         errorMessage.includes("project") ||
         errorMessage.includes("Project")
       ) {
         throw new Error(
           `Invalid TestRail project ID: ${config.projectId}. Please check if the project exists in your TestRail instance.`
-        );
+        )
       }
 
-      throw error;
+      throw error
     }
   }
 
@@ -202,19 +203,19 @@ export class TestRailApiClient implements HttpClient {
    * Get an existing TestRail run
    */
   async getRun(runId: number): Promise<TestRailRun> {
-    this.logger.verboseApiCall("TestRail Getting run", { runId });
+    this.logger.verboseApiCall("TestRail Getting run", { runId })
 
     try {
-      const run = await this.get<TestRailRun>(`/get_run/${runId}`);
+      const run = await this.get<TestRailRun>(`/get_run/${runId}`)
       this.logger.verboseApiCall("TestRail Run retrieved successfully", {
         runId: run.id,
         name: run.name,
         status: run.is_completed ? "completed" : "active",
-      });
-      return run;
+      })
+      return run
     } catch (error: any) {
-      this.logger.verboseApiCall("Failed to get TestRail run", error);
-      throw error;
+      this.logger.verboseApiCall("Failed to get TestRail run", error)
+      throw error
     }
   }
 
@@ -228,7 +229,7 @@ export class TestRailApiClient implements HttpClient {
     this.logger.verboseApiCall("TestRail Adding results for cases", {
       runId,
       resultCount: results.length,
-    });
+    })
 
     try {
       const response = await this.post<TestRailResult[]>(
@@ -236,17 +237,17 @@ export class TestRailApiClient implements HttpClient {
         {
           results,
         }
-      );
+      )
 
       this.logger.verboseApiCall("TestRail Results added successfully", {
         runId,
         resultCount: response.length,
-      });
+      })
 
-      return response;
+      return response
     } catch (error: any) {
-      this.logger.verboseApiCall("Failed to add results for cases", error);
-      throw error;
+      this.logger.verboseApiCall("Failed to add results for cases", error)
+      throw error
     }
   }
 
@@ -264,7 +265,7 @@ export class TestRailApiClient implements HttpClient {
       fileName,
       this,
       this.logger
-    );
+    )
   }
 
   /**
@@ -275,25 +276,25 @@ export class TestRailApiClient implements HttpClient {
     filePath: string,
     fileName?: string
   ) {
-    return addAttachmentToCase(caseId, filePath, fileName, this, this.logger);
+    return addAttachmentToCase(caseId, filePath, fileName, this, this.logger)
   }
 
   /**
    * Get a test case
    */
   async getCase(caseId: number): Promise<TestRailCase> {
-    this.logger.verboseApiCall("TestRail Getting case", { caseId });
+    this.logger.verboseApiCall("TestRail Getting case", { caseId })
 
     try {
-      const testCase = await this.get<TestRailCase>(`/get_case/${caseId}`);
+      const testCase = await this.get<TestRailCase>(`/get_case/${caseId}`)
       this.logger.verboseApiCall("TestRail Case retrieved successfully", {
         caseId: testCase.id,
         title: testCase.title,
-      });
-      return testCase;
+      })
+      return testCase
     } catch (error: any) {
       // Don't log internal API errors - they're handled by the caller
-      throw error;
+      throw error
     }
   }
 
@@ -304,19 +305,19 @@ export class TestRailApiClient implements HttpClient {
     this.logger.verboseApiCall("TestRail Validating connection", {
       host: this.config.host,
       username: this.config.username,
-    });
+    })
 
     try {
       // Try to get project info to validate connection
-      await this.get(`/get_project/${this.config.projectId}`);
+      await this.get(`/get_project/${this.config.projectId}`)
       this.logger.verboseApiCall(
         "TestRail Connection validated successfully",
         {}
-      );
-      return true;
+      )
+      return true
     } catch (error: any) {
-      this.logger.error("Connection validation failed", error);
-      return false;
+      this.logger.error("Connection validation failed", error)
+      return false
     }
   }
 
@@ -327,6 +328,6 @@ export class TestRailApiClient implements HttpClient {
     apiCall: () => Promise<T>,
     maxAttempts: number = 3
   ): Promise<T> {
-    return retryWithBackoff(apiCall, maxAttempts, 1000, this.logger);
+    return retryWithBackoff(apiCall, maxAttempts, 1000, this.logger)
   }
 }

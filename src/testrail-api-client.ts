@@ -16,7 +16,7 @@ import {
   HttpClient,
 } from "./testrail-types";
 import { TestRailLogger } from "./testrail-logger";
-import { retryWithBackoff } from "./testrail-utils";
+import { retryWithBackoff } from "./utils";
 
 /**
  * Modern TestRail API client implementation

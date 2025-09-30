@@ -4,7 +4,7 @@
  */
 
 import { TestRailApiClient } from "../../api";
-import { TestRailLogger } from "../../testrail-logger";
+import { TestRailLogger } from "../../logging";
 import {
   PlaywrightTestRailSyncOptions,
   TestRailResultData,

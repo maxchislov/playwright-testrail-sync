@@ -7,7 +7,7 @@ import {
   PlaywrightTestRailSyncOptions,
   ReporterState,
 } from "../../testrail-types";
-import { TestRailLogger } from "../../testrail-logger";
+import { TestRailLogger } from "../../logging";
 
 /**
  * Initialize reporter state

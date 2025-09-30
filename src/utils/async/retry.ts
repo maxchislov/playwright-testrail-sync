@@ -3,7 +3,7 @@
  * Handles retry logic with exponential backoff
  */
 
-import { TestRailLogger } from "../../testrail-logger";
+import { TestRailLogger } from "../../logging";
 
 /**
  * Retry function with exponential backoff

@@ -10,7 +10,7 @@ import {
   ReporterState,
 } from "../testrail-types";
 import { TestRailApiClient } from "../api";
-import { TestRailLogger } from "../testrail-logger";
+import { TestRailLogger } from "../logging";
 // Import modular components
 import { mergeWithDefaults, initializeState } from "./config";
 import {

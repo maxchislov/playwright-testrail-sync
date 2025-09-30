@@ -5,7 +5,7 @@
 
 import FormData from "form-data";
 import { TestRailAttachment } from "../testrail-types";
-import { TestRailLogger } from "../testrail-logger";
+import { TestRailLogger } from "../logging";
 import { generateFileName } from "./filename-generator";
 import { getContentType } from "./content-type-detector";
 

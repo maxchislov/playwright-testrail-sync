@@ -12,7 +12,7 @@ import {
   TestRailCase,
   HttpClient,
 } from "../testrail-types";
-import { TestRailLogger } from "../testrail-logger";
+import { TestRailLogger } from "../logging";
 import { retryWithBackoff } from "../utils";
 import { handleApiError } from "./error-handler";
 import {

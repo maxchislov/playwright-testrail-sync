@@ -3,8 +3,8 @@
  * Handles reporter state initialization and management
  */
 
-import { PlaywrightTestRailSyncOptions, ReporterState } from "../../types";
-import { TestRailLogger } from "../../logging";
+import { PlaywrightTestRailSyncOptions, ReporterState } from "../../types"
+import { TestRailLogger } from "../../logging"
 
 /**
  * Initialize reporter state
@@ -21,25 +21,25 @@ export function initializeState(
     skippedTests: 0,
     results: [],
     errors: [],
-  };
+  }
 }
 
 /**
  * Update test counters based on result status
  */
 export function updateCounters(state: ReporterState, result: any): void {
-  state.totalTests++;
+  state.totalTests++
 
   switch (result.status) {
     case "passed":
-      state.passedTests++;
-      break;
+      state.passedTests++
+      break
     case "failed":
-      state.failedTests++;
-      break;
+      state.failedTests++
+      break
     case "skipped":
-      state.skippedTests++;
-      break;
+      state.skippedTests++
+      break
   }
 }
 
@@ -51,17 +51,17 @@ export function logFinalSummary(
   logger: TestRailLogger,
   testRailHost: string
 ): void {
-  logger.info("TestRail sync completed");
+  logger.info("TestRail sync completed")
   if (state.runId) {
     logger.info(
       `testRailUrl: ${testRailHost}/index.php?/runs/view/${state.runId}`
-    );
+    )
   }
 
   if (state.errors.length > 0) {
     logger.warn("Errors encountered during test execution", {
       errorCount: state.errors.length,
       errors: state.errors,
-    });
+    })
   }
 }

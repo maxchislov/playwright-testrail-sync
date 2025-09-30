@@ -3,7 +3,7 @@
  * Handles merging user options with defaults
  */
 
-import { PlaywrightTestRailSyncOptions } from "../../types";
+import { PlaywrightTestRailSyncOptions } from "../../types"
 
 /**
  * Merge options with defaults
@@ -50,5 +50,5 @@ export function mergeWithDefaults(
       validateRunId: true,
       ...options.validation,
     },
-  };
+  }
 }

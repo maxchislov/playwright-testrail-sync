@@ -10,15 +10,15 @@ export async function checkFileAccess(
   filePath: string
 ): Promise<{ exists: boolean; accessible: boolean; error?: string }> {
   try {
-    const fs = await import("fs/promises");
-    await fs.access(filePath);
-    return { exists: true, accessible: true };
+    const fs = await import("fs/promises")
+    await fs.access(filePath)
+    return { exists: true, accessible: true }
   } catch (error: any) {
     return {
       exists: false,
       accessible: false,
       error: error.message,
-    };
+    }
   }
 }
 
@@ -27,10 +27,10 @@ export async function checkFileAccess(
  */
 export async function getFileSize(filePath: string): Promise<number> {
   try {
-    const fs = await import("fs/promises");
-    const stats = await fs.stat(filePath);
-    return stats.size;
+    const fs = await import("fs/promises")
+    const stats = await fs.stat(filePath)
+    return stats.size
   } catch {
-    return 0;
+    return 0
   }
 }

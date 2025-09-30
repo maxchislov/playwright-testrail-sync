@@ -11,20 +11,20 @@ export function parseEnvVar<T>(
   defaultValue: T,
   type: "string" | "number" | "boolean"
 ): T {
-  const value = process.env[key];
+  const value = process.env[key]
 
   if (value === undefined) {
-    return defaultValue;
+    return defaultValue
   }
 
   switch (type) {
     case "number":
-      const num = Number(value);
-      return (isNaN(num) ? defaultValue : num) as T;
+      const num = Number(value)
+      return (isNaN(num) ? defaultValue : num) as T
     case "boolean":
-      return (value.toLowerCase() === "true") as T;
+      return (value.toLowerCase() === "true") as T
     case "string":
     default:
-      return value as T;
+      return value as T
   }
 }

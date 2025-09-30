@@ -3,7 +3,7 @@
  * Handles status mapping, comment generation, and sanitization
  */
 
-import { PLAYWRIGHT_TO_TESTRAIL_STATUS } from "../../types";
+import { PLAYWRIGHT_TO_TESTRAIL_STATUS } from "../../types"
 
 /**
  * Map Playwright test status to TestRail status
@@ -13,7 +13,7 @@ export function mapPlaywrightStatusToTestRail(
 ): number {
   return (
     PLAYWRIGHT_TO_TESTRAIL_STATUS[playwrightStatus] || 3 // TestRailStatus.UNTESTED
-  );
+  )
 }
 
 /**
@@ -24,22 +24,22 @@ export function generateTestComment(
   includeDuration: boolean = true,
   includeError: boolean = true
 ): string {
-  const parts: string[] = [];
+  const parts: string[] = []
 
   // Add status information
-  parts.push(`**TEST STATUS:** ${result.status}`);
+  parts.push(`**TEST STATUS:** ${result.status}`)
 
   // Add duration if requested and available
   if (includeDuration && result.duration !== undefined) {
-    parts.push(`**DURATION:** ${result.duration}ms`);
+    parts.push(`**DURATION:** ${result.duration}ms`)
   }
 
   // Add error information if failed and requested
   if (includeError && result.status === "failed" && result.error) {
-    parts.push(`**ERROR:** ${result.error.message || result.error}`);
+    parts.push(`**ERROR:** ${result.error.message || result.error}`)
 
     if (result.error.stack) {
-      parts.push(`**STACK TRACE:**\n\`\`\`\n${result.error.stack}\n\`\`\``);
+      parts.push(`**STACK TRACE:**\n\`\`\`\n${result.error.stack}\n\`\`\``)
     }
   }
 
@@ -47,10 +47,10 @@ export function generateTestComment(
 
   // Add retry information if available
   if (result.retry !== undefined) {
-    parts.push(`**RETRY:** ${result.retry}`);
+    parts.push(`**RETRY:** ${result.retry}`)
   }
 
-  return parts.join(" | ");
+  return parts.join(" | ")
 }
 
 /**
@@ -61,7 +61,7 @@ export function sanitizeForTestRail(input: string): string {
     .replace(/[\r\n\t]/g, " ") // Replace newlines and tabs with spaces
     .replace(/\s+/g, " ") // Replace multiple spaces with single space
     .trim()
-    .substring(0, 1000); // Limit length
+    .substring(0, 1000) // Limit length
 }
 
 /**
@@ -69,19 +69,19 @@ export function sanitizeForTestRail(input: string): string {
  */
 export function formatDuration(milliseconds: number): string {
   if (milliseconds < 1000) {
-    return `${milliseconds}ms`;
+    return `${milliseconds}ms`
   }
 
-  const seconds = Math.floor(milliseconds / 1000);
-  const minutes = Math.floor(seconds / 60);
-  const hours = Math.floor(minutes / 60);
+  const seconds = Math.floor(milliseconds / 1000)
+  const minutes = Math.floor(seconds / 60)
+  const hours = Math.floor(minutes / 60)
 
   if (hours > 0) {
-    return `${hours}h ${minutes % 60}m ${seconds % 60}s`;
+    return `${hours}h ${minutes % 60}m ${seconds % 60}s`
   } else if (minutes > 0) {
-    return `${minutes}m ${seconds % 60}s`;
+    return `${minutes}m ${seconds % 60}s`
   } else {
-    return `${seconds}s`;
+    return `${seconds}s`
   }
 }
 
@@ -89,15 +89,12 @@ export function formatDuration(milliseconds: number): string {
  * Generate run name with timestamp
  */
 export function generateRunName(baseName?: string): string {
-  const timestamp = new Date()
-    .toISOString()
-    .replace(/[:.]/g, "-")
-    .split("T")[0];
-  const time = new Date().toTimeString().split(" ")[0];
+  const timestamp = new Date().toISOString().replace(/[:.]/g, "-").split("T")[0]
+  const time = new Date().toTimeString().split(" ")[0]
 
   if (baseName) {
-    return `${baseName} - ${timestamp} ${time}`;
+    return `${baseName} - ${timestamp} ${time}`
   }
 
-  return `Playwright Test Run - ${timestamp} ${time}`;
+  return `Playwright Test Run - ${timestamp} ${time}`
 }

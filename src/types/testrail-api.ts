@@ -7,7 +7,6 @@ import {
   TimestampFields,
   CustomFields,
   CustomStatusCounts,
-  TestRailStep,
   TestRailStepResult,
 } from "./common"
 

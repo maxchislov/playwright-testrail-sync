@@ -5,10 +5,7 @@
 
 import { TestRailApiClient } from "../../api";
 import { TestRailLogger } from "../../logging";
-import {
-  PlaywrightTestRailSyncOptions,
-  ReporterState,
-} from "../../testrail-types";
+import { PlaywrightTestRailSyncOptions, ReporterState } from "../../types";
 import { validateTestRailConfig } from "../../utils";
 import { logFinalSummary } from "../config/state-manager";
 

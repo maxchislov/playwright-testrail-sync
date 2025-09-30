@@ -6,7 +6,7 @@
 import { TestResult } from "@playwright/test/reporter";
 import { TestRailApiClient } from "../../api";
 import { TestRailLogger } from "../../logging";
-import { PlaywrightTestRailSyncOptions } from "../../testrail-types";
+import { PlaywrightTestRailSyncOptions } from "../../types";
 
 /**
  * Store test attachments for later upload to test results

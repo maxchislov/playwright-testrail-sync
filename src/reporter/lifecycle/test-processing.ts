@@ -6,10 +6,7 @@
 import { TestCase, TestResult } from "@playwright/test/reporter";
 import { TestRailApiClient } from "../../api";
 import { TestRailLogger } from "../../logging";
-import {
-  PlaywrightTestRailSyncOptions,
-  TestRailResultData,
-} from "../../testrail-types";
+import { PlaywrightTestRailSyncOptions, TestRailResultData } from "../../types";
 import {
   extractTestCaseIds,
   mapPlaywrightStatusToTestRail,

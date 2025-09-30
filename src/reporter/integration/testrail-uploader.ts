@@ -5,10 +5,7 @@
 
 import { TestRailApiClient } from "../../api";
 import { TestRailLogger } from "../../logging";
-import {
-  PlaywrightTestRailSyncOptions,
-  TestRailResultData,
-} from "../../testrail-types";
+import { PlaywrightTestRailSyncOptions, TestRailResultData } from "../../types";
 
 /**
  * Upload results to TestRail

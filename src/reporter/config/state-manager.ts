@@ -3,10 +3,7 @@
  * Handles reporter state initialization and management
  */
 
-import {
-  PlaywrightTestRailSyncOptions,
-  ReporterState,
-} from "../../testrail-types";
+import { PlaywrightTestRailSyncOptions, ReporterState } from "../../types";
 import { TestRailLogger } from "../../logging";
 
 /**

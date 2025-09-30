@@ -8,7 +8,7 @@ import {
   PlaywrightTestRailSyncOptions,
   TestRailResultData,
   ReporterState,
-} from "../testrail-types";
+} from "../types";
 import { TestRailApiClient } from "../api";
 import { TestRailLogger } from "../logging";
 // Import modular components

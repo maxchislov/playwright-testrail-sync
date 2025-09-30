@@ -3,7 +3,7 @@
  * Handles case ID extraction and parsing
  */
 
-import { ExtractedTestCaseIds } from "../../testrail-types";
+import { ExtractedTestCaseIds } from "../../types";
 
 /**
  * Extract TestRail case IDs from test titles

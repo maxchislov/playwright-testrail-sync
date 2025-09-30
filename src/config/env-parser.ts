@@ -4,10 +4,7 @@
  */
 
 import { parseEnvVar } from "../utils";
-import {
-  TestRailConfig,
-  PlaywrightTestRailSyncOptions,
-} from "../testrail-types";
+import { TestRailConfig, PlaywrightTestRailSyncOptions } from "../types";
 
 /**
  * Parse TestRail configuration from environment variables

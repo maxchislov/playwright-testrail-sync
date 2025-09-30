@@ -3,7 +3,7 @@
  * Handles status mapping, comment generation, and sanitization
  */
 
-import { PLAYWRIGHT_TO_TESTRAIL_STATUS } from "../../testrail-types";
+import { PLAYWRIGHT_TO_TESTRAIL_STATUS } from "../../types";
 
 /**
  * Map Playwright test status to TestRail status

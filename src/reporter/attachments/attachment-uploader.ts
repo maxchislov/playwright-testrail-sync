@@ -3,14 +3,14 @@
  * Handles attachment upload operations
  */
 
-import { TestResult } from "@playwright/test/reporter";
-import { TestRailApiClient } from "../../api";
-import { TestRailLogger } from "../../logging";
-import { PlaywrightTestRailSyncOptions } from "../../types";
+import { TestResult } from "@playwright/test/reporter"
+import { TestRailApiClient } from "../../api"
+import { TestRailLogger } from "../../logging"
+import { PlaywrightTestRailSyncOptions } from "../../types"
 import {
   isRelevantAttachment,
   validateAttachment,
-} from "./attachment-validator";
+} from "./attachment-validator"
 
 /**
  * Upload attachment to TestRail
@@ -27,27 +27,27 @@ export async function uploadAttachment(
     logger.verboseAttachment("Attachment Uploading attachment", {
       caseId,
       filePath,
-    });
+    })
 
     if (options.retry?.enabled) {
       await apiClient.retryApiCall(
         () => apiClient.addAttachmentToCase(caseId, filePath, fileName),
         options.retry.maxAttempts
-      );
+      )
     } else {
-      await apiClient.addAttachmentToCase(caseId, filePath, fileName);
+      await apiClient.addAttachmentToCase(caseId, filePath, fileName)
     }
 
     logger.verboseAttachment("Attachment uploaded successfully", {
       caseId,
       filePath,
-    });
+    })
   } catch (error: any) {
     logger.error("Failed to upload attachment", {
       caseId,
       filePath,
       error: error.message,
-    });
+    })
   }
 }
 
@@ -66,27 +66,27 @@ export async function uploadAttachmentToResult(
     logger.verboseAttachment("Attachment Uploading attachment to result", {
       resultId,
       filePath,
-    });
+    })
 
     if (options.retry?.enabled) {
       await apiClient.retryApiCall(
         () => apiClient.addAttachmentToResult(resultId, filePath, fileName),
         options.retry.maxAttempts
-      );
+      )
     } else {
-      await apiClient.addAttachmentToResult(resultId, filePath, fileName);
+      await apiClient.addAttachmentToResult(resultId, filePath, fileName)
     }
 
     logger.verboseAttachment("Attachment uploaded to result successfully", {
       resultId,
       filePath,
-    });
+    })
   } catch (error: any) {
     logger.error("Failed to upload attachment to result", {
       resultId,
       filePath,
       error: error.message,
-    });
+    })
   }
 }
 
@@ -101,30 +101,30 @@ export async function uploadAttachmentsToResult(
   logger: TestRailLogger
 ): Promise<void> {
   if (!result.attachments || result.attachments.length === 0) {
-    return;
+    return
   }
 
   for (const attachment of result.attachments) {
     try {
-      const isRelevant = isRelevantAttachment(attachment, options);
+      const isRelevant = isRelevantAttachment(attachment, options)
       if (!isRelevant) {
-        continue;
+        continue
       }
 
-      const filePath = attachment.path || attachment.name;
+      const filePath = attachment.path || attachment.name
       if (!filePath) {
-        continue;
+        continue
       }
 
       // Validate attachment file
-      const validation = await validateAttachment(filePath, options);
+      const validation = await validateAttachment(filePath, options)
 
       if (!validation.isValid) {
         logger.warn("Attachment validation failed", {
           filePath,
           errors: validation.errors,
-        });
-        continue;
+        })
+        continue
       }
 
       // Upload attachment to test result
@@ -135,13 +135,13 @@ export async function uploadAttachmentsToResult(
         options,
         apiClient,
         logger
-      );
+      )
     } catch (error: any) {
       logger.error("Error handling attachment for result", {
         resultId,
         attachment: attachment.name,
         error: error.message,
-      });
+      })
     }
   }
 }

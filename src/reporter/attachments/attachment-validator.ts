@@ -3,8 +3,8 @@
  * Handles attachment validation and filtering
  */
 
-import { PlaywrightTestRailSyncOptions } from "../../types";
-import { validateAttachmentFile } from "../../utils";
+import { PlaywrightTestRailSyncOptions } from "../../types"
+import { validateAttachmentFile } from "../../utils"
 
 /**
  * Check if attachment is relevant for TestRail
@@ -14,8 +14,8 @@ export function isRelevantAttachment(
   attachment: any,
   options: PlaywrightTestRailSyncOptions
 ): boolean {
-  const name = attachment.name?.toLowerCase() || "";
-  const path = attachment.path?.toLowerCase() || "";
+  const name = attachment.name?.toLowerCase() || ""
+  const path = attachment.path?.toLowerCase() || ""
 
   // Always include screenshots and logs
   const isScreenshotOrLog =
@@ -24,16 +24,16 @@ export function isRelevantAttachment(
     name.includes("log") ||
     path.includes("screenshot") ||
     path.includes("trace") ||
-    path.includes("log");
+    path.includes("log")
 
   // Include videos only if explicitly enabled
-  const isVideo = name.includes("video") || path.includes("video");
+  const isVideo = name.includes("video") || path.includes("video")
 
   if (isVideo && options.attachments?.uploadVideos) {
-    return true;
+    return true
   }
 
-  return isScreenshotOrLog;
+  return isScreenshotOrLog
 }
 
 /**
@@ -58,5 +58,5 @@ export async function validateAttachment(
       "avi",
       "mov",
     ]
-  );
+  )
 }

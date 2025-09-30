@@ -3,10 +3,10 @@
  * Handles attachment storage and batch operations
  */
 
-import { TestResult } from "@playwright/test/reporter";
-import { TestRailApiClient } from "../../api";
-import { TestRailLogger } from "../../logging";
-import { PlaywrightTestRailSyncOptions } from "../../types";
+import { TestResult } from "@playwright/test/reporter"
+import { TestRailApiClient } from "../../api"
+import { TestRailLogger } from "../../logging"
+import { PlaywrightTestRailSyncOptions } from "../../types"
 
 /**
  * Store test attachments for later upload to test results
@@ -17,11 +17,11 @@ export function storeTestAttachments(
   testAttachments: Array<{ caseId: number; result: TestResult }>,
   logger: TestRailLogger
 ): void {
-  testAttachments.push({ caseId, result });
+  testAttachments.push({ caseId, result })
   logger.debug("Stored attachments for later upload", {
     caseId,
     attachmentCount: result.attachments?.length || 0,
-  });
+  })
 }
 
 /**
@@ -41,24 +41,24 @@ export async function uploadAttachmentsToResults(
 ): Promise<void> {
   logger.verboseAttachment("Uploading attachments to test results", {
     attachmentCount: testAttachments.length,
-  });
+  })
 
   for (const { caseId, result } of testAttachments) {
     try {
       // Get the test result ID for this case
-      const testResult = await getTestResultForCase(caseId);
+      const testResult = await getTestResultForCase(caseId)
       if (testResult) {
-        await uploadAttachmentsToResult(testResult.id, result);
+        await uploadAttachmentsToResult(testResult.id, result)
       } else {
         logger.verbose("No test result found for case", {
           caseId,
-        });
+        })
       }
     } catch (error: any) {
       logger.error("Failed to upload attachments for case", {
         caseId,
         error: error.message,
-      });
+      })
     }
   }
 }

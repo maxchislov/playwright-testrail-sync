@@ -3,5 +3,5 @@
  * Re-exports all file-related utilities
  */
 
-export * from "./access";
-export * from "./attachments";
+export * from "./access"
+export * from "./attachments"

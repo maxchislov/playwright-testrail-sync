@@ -29,14 +29,7 @@ export async function uploadResultsToTestRail(
       resultCount: testResults.length,
     })
 
-    if (options.retry?.enabled) {
-      await apiClient.retryApiCall(
-        () => apiClient.addResultsForCases(runId, testResults),
-        options.retry.maxAttempts
-      )
-    } else {
-      await apiClient.addResultsForCases(runId, testResults)
-    }
+    await apiClient.addResultsForCases(runId, testResults)
 
     logger.verboseApiCall("TestRail Results uploaded successfully", {
       runId,

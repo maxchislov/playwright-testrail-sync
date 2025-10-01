@@ -16,10 +16,7 @@ export function parseTestRailConfig(): TestRailConfig {
     password: process.env.TESTRAIL_PASSWORD || "",
     projectId: parseEnvVar("TESTRAIL_PROJECT_ID", 0, "number"),
     suiteId: parseEnvVar("TESTRAIL_SUITE_ID", 0, "number"),
-    runName:
-      process.env.TESTRAIL_RUN_NAME ||
-      `Test Run - ${new Date().toISOString().split("T")[0]} ${new Date().toLocaleTimeString("en-US", { hour12: false })}`,
-    includeAll: parseEnvVar("TESTRAIL_INCLUDE_ALL", true, "boolean"),
+    runName: process.env.TESTRAIL_RUN_NAME || "",
   }
 
   // Add optional properties only if they exist
@@ -61,65 +58,103 @@ export function parseTestRailConfig(): TestRailConfig {
  * Parse logging configuration from environment variables
  */
 export function parseLoggingConfig(): PlaywrightTestRailSyncOptions["logging"] {
-  return {
-    level:
-      (process.env.TESTRAIL_LOG_LEVEL as "debug" | "info" | "warn" | "error") ||
-      "info",
-    console: parseEnvVar("TESTRAIL_LOG_CONSOLE", true, "boolean"),
-    file: parseEnvVar("TESTRAIL_LOG_FILE", false, "boolean"),
-    filePath: process.env.TESTRAIL_LOG_FILE_PATH || "./testrail-reporter.log",
-    verbose: parseEnvVar("TESTRAIL_VERBOSE_LOGGING", false, "boolean"),
+  const config: any = {}
+
+  if (process.env.TESTRAIL_LOG_LEVEL) {
+    config.level = process.env.TESTRAIL_LOG_LEVEL as
+      | "debug"
+      | "info"
+      | "warn"
+      | "error"
   }
+
+  if (process.env.TESTRAIL_LOG_CONSOLE !== undefined) {
+    config.console = parseEnvVar("TESTRAIL_LOG_CONSOLE", true, "boolean")
+  }
+
+  if (process.env.TESTRAIL_LOG_FILE !== undefined) {
+    config.file = parseEnvVar("TESTRAIL_LOG_FILE", false, "boolean")
+  }
+
+  if (process.env.TESTRAIL_LOG_FILE_PATH) {
+    config.filePath = process.env.TESTRAIL_LOG_FILE_PATH
+  }
+
+  if (process.env.TESTRAIL_VERBOSE_LOGGING !== undefined) {
+    config.verbose = parseEnvVar("TESTRAIL_VERBOSE_LOGGING", false, "boolean")
+  }
+
+  return config
 }
 
 /**
  * Parse attachments configuration from environment variables
  */
 export function parseAttachmentsConfig(): PlaywrightTestRailSyncOptions["attachments"] {
-  return {
-    enabled: parseEnvVar("TESTRAIL_ATTACHMENTS_ENABLED", true, "boolean"),
-    maxSize: parseEnvVar("TESTRAIL_ATTACHMENTS_MAX_SIZE", 10, "number"),
-    allowedTypes: process.env.TESTRAIL_ATTACHMENTS_TYPES?.split(",").map(t =>
-      t.trim()
-    ) || [
-      "png",
-      "jpg",
-      "jpeg",
-      "gif",
-      "txt",
-      "log",
-      "webm",
-      "mp4",
-      "avi",
-      "mov",
-    ],
-    screenshotOnFailure: parseEnvVar(
+  const config: any = {}
+
+  if (process.env.TESTRAIL_ATTACHMENTS_ENABLED !== undefined) {
+    config.enabled = parseEnvVar(
+      "TESTRAIL_ATTACHMENTS_ENABLED",
+      true,
+      "boolean"
+    )
+  }
+
+  if (process.env.TESTRAIL_ATTACHMENTS_MAX_SIZE !== undefined) {
+    config.maxSize = parseEnvVar("TESTRAIL_ATTACHMENTS_MAX_SIZE", 10, "number")
+  }
+
+  if (process.env.TESTRAIL_ATTACHMENTS_TYPES) {
+    config.allowedTypes = process.env.TESTRAIL_ATTACHMENTS_TYPES.split(",").map(
+      t => t.trim()
+    )
+  }
+
+  if (process.env.TESTRAIL_SCREENSHOT_ON_FAILURE !== undefined) {
+    config.screenshotOnFailure = parseEnvVar(
       "TESTRAIL_SCREENSHOT_ON_FAILURE",
       true,
       "boolean"
-    ),
-    uploadVideos: parseEnvVar("TESTRAIL_UPLOAD_VIDEOS", false, "boolean"),
+    )
   }
-}
 
-/**
- * Parse retry configuration from environment variables
- */
-export function parseRetryConfig(): PlaywrightTestRailSyncOptions["retry"] {
-  return {
-    enabled: parseEnvVar("TESTRAIL_RETRY_ENABLED", true, "boolean"),
-    maxAttempts: parseEnvVar("TESTRAIL_RETRY_MAX_ATTEMPTS", 3, "number"),
-    delay: parseEnvVar("TESTRAIL_RETRY_DELAY", 1000, "number"),
+  if (process.env.TESTRAIL_UPLOAD_VIDEOS !== undefined) {
+    config.uploadVideos = parseEnvVar(
+      "TESTRAIL_UPLOAD_VIDEOS",
+      false,
+      "boolean"
+    )
   }
+
+  return config
 }
 
 /**
  * Parse validation configuration from environment variables
  */
 export function parseValidationConfig(): PlaywrightTestRailSyncOptions["validation"] {
-  return {
-    strictMode: parseEnvVar("TESTRAIL_STRICT_MODE", true, "boolean"),
-    validateCaseIds: parseEnvVar("TESTRAIL_VALIDATE_CASE_IDS", true, "boolean"),
-    validateRunId: parseEnvVar("TESTRAIL_VALIDATE_RUN_ID", true, "boolean"),
+  const config: any = {}
+
+  if (process.env.TESTRAIL_STRICT_MODE !== undefined) {
+    config.strictMode = parseEnvVar("TESTRAIL_STRICT_MODE", true, "boolean")
   }
+
+  if (process.env.TESTRAIL_VALIDATE_CASE_IDS !== undefined) {
+    config.validateCaseIds = parseEnvVar(
+      "TESTRAIL_VALIDATE_CASE_IDS",
+      true,
+      "boolean"
+    )
+  }
+
+  if (process.env.TESTRAIL_VALIDATE_RUN_ID !== undefined) {
+    config.validateRunId = parseEnvVar(
+      "TESTRAIL_VALIDATE_RUN_ID",
+      true,
+      "boolean"
+    )
+  }
+
+  return config
 }

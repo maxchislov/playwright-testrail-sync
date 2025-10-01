@@ -53,9 +53,8 @@ export function logFinalSummary(
 ): void {
   logger.info("TestRail sync completed")
   if (state.runId) {
-    logger.info(
-      `testRailUrl: ${testRailHost}/index.php?/runs/view/${state.runId}`
-    )
+    const url = `${testRailHost}/index.php?/runs/view/${state.runId}`
+    logger.info(`testRailUrl: \x1b[36m${url}\x1b[0m`)
   }
 
   if (state.errors.length > 0) {

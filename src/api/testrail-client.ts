@@ -13,7 +13,6 @@ import {
   HttpClient,
 } from "../types"
 import { TestRailLogger } from "../logging"
-import { retryWithBackoff } from "../utils"
 import { handleApiError } from "./error-handler"
 import {
   addAttachmentToResult,
@@ -154,11 +153,13 @@ export class TestRailApiClient implements HttpClient {
 
     const runData = {
       name:
-        config.runName || `Playwright Test Run - ${new Date().toISOString()}`,
+        config.runName && config.runName.trim() !== ""
+          ? config.runName
+          : `Playwright Test Run - ${new Date().toISOString()}`,
       description:
         "Automated test run created by TestRail Integration for Playwright",
       suite_id: config.suiteId,
-      include_all: config.includeAll !== false,
+      include_all: true,
       case_ids: config.caseIds,
       milestone_id: config.milestoneId,
       assignedto_id: config.assignedToId,
@@ -192,6 +193,21 @@ export class TestRailApiClient implements HttpClient {
       ) {
         throw new Error(
           `Invalid TestRail project ID: ${config.projectId}. Please check if the project exists in your TestRail instance.`
+        )
+      } else if (
+        errorMessage.includes("assigned") ||
+        errorMessage.includes("user") ||
+        errorMessage.includes("User")
+      ) {
+        throw new Error(
+          `Invalid TestRail assigned user ID: ${config.assignedToId}. Please check if the user exists in your TestRail instance.`
+        )
+      } else if (
+        errorMessage.includes("milestone") ||
+        errorMessage.includes("Milestone")
+      ) {
+        throw new Error(
+          `Invalid TestRail milestone ID: ${config.milestoneId}. Please check if the milestone exists in your TestRail project.`
         )
       }
 
@@ -316,18 +332,20 @@ export class TestRailApiClient implements HttpClient {
       )
       return true
     } catch (error: any) {
-      this.logger.error("Connection validation failed", error)
+      // Extract meaningful error information without circular references
+      const errorMessage =
+        error?.message || error?.toString() || "Unknown error"
+      const statusCode = error?.response?.status || error?.status
+      const statusText = error?.response?.statusText || error?.statusText
+
+      if (statusCode) {
+        this.logger.error(
+          `Connection validation failed: ${statusCode} ${statusText}`
+        )
+      } else {
+        this.logger.error(`Connection validation failed: ${errorMessage}`)
+      }
       return false
     }
-  }
-
-  /**
-   * Retry API call with exponential backoff
-   */
-  async retryApiCall<T>(
-    apiCall: () => Promise<T>,
-    maxAttempts: number = 3
-  ): Promise<T> {
-    return retryWithBackoff(apiCall, maxAttempts, 1000, this.logger)
   }
 }

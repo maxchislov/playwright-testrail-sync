@@ -16,7 +16,6 @@ export interface TestRailConfig {
   suiteId: number
   runName?: string
   runId?: number
-  includeAll?: boolean
   caseIds?: number[]
   milestoneId?: number
   assignedToId?: number
@@ -41,11 +40,6 @@ export interface PlaywrightTestRailSyncOptions {
     allowedTypes?: string[]
     screenshotOnFailure?: boolean
     uploadVideos?: boolean
-  }
-  retry?: {
-    enabled?: boolean
-    maxAttempts?: number
-    delay?: number // in ms
   }
   validation?: {
     strictMode?: boolean

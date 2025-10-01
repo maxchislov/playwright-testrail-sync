@@ -148,13 +148,13 @@ export class TestRailApiClient implements HttpClient {
     this.logger.verboseApiCall("TestRail Creating run", {
       projectId: config.projectId,
       suiteId: config.suiteId,
-      name: config.runName,
+      name: config.testRunName,
     })
 
     const runData = {
       name:
-        config.runName && config.runName.trim() !== ""
-          ? config.runName
+        config.testRunName && config.testRunName.trim() !== ""
+          ? config.testRunName
           : `Playwright Test Run - ${new Date().toISOString()}`,
       description:
         "Automated test run created by TestRail Integration for Playwright",

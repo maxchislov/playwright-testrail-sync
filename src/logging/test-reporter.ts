@@ -10,22 +10,25 @@ export class TestLogger {
   private errorLogger: (message: string, ...args: unknown[]) => void
   private warnLogger: (message: string, ...args: unknown[]) => void
   private infoLogger: (message: string, ...args: unknown[]) => void
+  private debugLogger: (message: string, ...args: unknown[]) => void
 
   constructor(
     errorLogger: (message: string, ...args: unknown[]) => void,
     warnLogger: (message: string, ...args: unknown[]) => void,
-    infoLogger: (message: string, ...args: unknown[]) => void
+    infoLogger: (message: string, ...args: unknown[]) => void,
+    debugLogger: (message: string, ...args: unknown[]) => void
   ) {
     this.errorLogger = errorLogger
     this.warnLogger = warnLogger
     this.infoLogger = infoLogger
+    this.debugLogger = debugLogger
   }
 
   /**
    * Log test execution details
    */
   logTestExecution(testTitle: string, status: string): void {
-    if (status === "failed" || status === "error") {
+    if (status === "failed" || status === "error" || status === "timedOut") {
       this.errorLogger(`Test Failed: ${testTitle}`)
     } else if (status === "skipped") {
       this.warnLogger(`Test skipped: ${testTitle}`)
@@ -50,7 +53,7 @@ export class TestLogger {
   logConfigValidation(isValid: boolean, errors: string[]): void {
     if (isValid) {
       // Only log validation success in verbose mode
-      this.infoLogger("Configuration validation passed")
+      this.debugLogger("Configuration validation passed")
     } else {
       this.errorLogger("Configuration validation failed", { errors })
     }

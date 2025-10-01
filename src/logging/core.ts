@@ -42,7 +42,9 @@ export class TestRailLogger implements Logger {
       (message: string, ...args: unknown[]) =>
         this.logger.warn(message, ...args),
       (message: string, ...args: unknown[]) =>
-        this.logger.info(message, ...args)
+        this.logger.info(message, ...args),
+      (message: string, ...args: unknown[]) =>
+        this.logger.debug(message, ...args)
     )
   }
 

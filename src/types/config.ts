@@ -14,7 +14,7 @@ export interface TestRailConfig {
   password: string
   projectId: number
   suiteId: number
-  runName?: string
+  testRunName?: string
   runId?: number
   caseIds?: number[]
   milestoneId?: number

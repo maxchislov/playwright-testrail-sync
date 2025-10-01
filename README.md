@@ -56,7 +56,7 @@ import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   reporter: [
-    ['list'],
+    ['html'],
     ['playwright-testrail-sync']
   ],
   // ... your other config
@@ -84,7 +84,11 @@ test('C12345 C12346 C12347: Complex user workflow', async ({ page }) => {
 Execute your tests and watch the magic happen:
 
 ```bash
+# Using npm
 npx playwright test
+
+# Using yarn
+yarn playwright test
 ```
 
 ## Features
@@ -135,7 +139,7 @@ export default defineConfig({
         password: 'your-api-key',
         projectId: 1,
         suiteId: 1,
-        runName: 'My Test Run', // Optional, otherwise uses a default name: Test Run - Date/Time stamp
+        testRunName: 'My Test Run', // Optional, otherwise uses a default name: Test Run - Date/Time stamp
         runId: 12345, // Optional: use existing run
         assignedToId: 1, // Optional: assign to user
         milestoneId: 1, // Optional: associate with milestone
@@ -205,32 +209,14 @@ test('TC12345: Wrong prefix', () => {})
 ### Successful Test Run
 
 ```
-[INFO] TestRail Integration for Playwright
-[INFO] Configuration validation passed
-[INFO] Creating new TestRail run: "My Test Run - 2024-01-30T10:30:00Z"
-[INFO] TestRail run created successfully: https://your-instance.testrail.io/index.php?/runs/view/12345
-[INFO] Test C12345: User login passed
-[INFO] Test C12346: User logout passed
-[INFO] TestRail sync completed
-[INFO] TestRail URL: https://your-instance.testrail.io/index.php?/runs/view/12345
-```
-
-### Verbose Logging
-
-```bash
-TESTRAIL_VERBOSE_LOGGING=true npx playwright test
-```
-
-```
-[INFO] TestRail Integration for Playwright
-[DEBUG] Configuration loaded from environment
-[DEBUG] TestRail API client initialized
-[DEBUG] Creating TestRail run with data: {...}
-[DEBUG] TestRail run created: {"id": 12345, "name": "My Test Run"}
-[DEBUG] Processing test: C12345: User login
-[DEBUG] Test result: {"case_id": 12345, "status_id": 1, "comment": "Test passed"}
-[DEBUG] Uploading result to TestRail...
-[INFO] Test C12345: User login passed
+[Playwright-TestRail-Sync] info: Test execution started 
+[Playwright-TestRail-Sync] info: Creating new TestRail run... 
+[Playwright-TestRail-Sync] info: Created new TestRail run: 12345 
+[Playwright-TestRail-Sync] info: Test passed: C12345 should login with valid credentials 
+[Playwright-TestRail-Sync] info: Test passed: C12346 should display user dashboard
+[Playwright-TestRail-Sync] info: Test passed: C12347 should logout successfully  
+[Playwright-TestRail-Sync] info: TestRail sync completed 
+[Playwright-TestRail-Sync] info: testRailUrl: https://your-instance.testrail.io/index.php?/runs/view/12345 
 ```
 
 ## Error Handling
@@ -264,16 +250,6 @@ Enable verbose logging to troubleshoot issues:
 TESTRAIL_VERBOSE_LOGGING=true npx playwright test
 ```
 
-## Contributing
-
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
-
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Support
-
-- 📖 [Documentation](https://github.com/your-org/playwright-testrail-sync)
-- 🐛 [Issue Tracker](https://github.com/your-org/playwright-testrail-sync/issues)
-- 💬 [Discussions](https://github.com/your-org/playwright-testrail-sync/discussions)

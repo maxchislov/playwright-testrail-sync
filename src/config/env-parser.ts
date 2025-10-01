@@ -16,7 +16,7 @@ export function parseTestRailConfig(): TestRailConfig {
     password: process.env.TESTRAIL_PASSWORD || "",
     projectId: parseEnvVar("TESTRAIL_PROJECT_ID", 0, "number"),
     suiteId: parseEnvVar("TESTRAIL_SUITE_ID", 0, "number"),
-    runName: process.env.TESTRAIL_RUN_NAME || "",
+    testRunName: process.env.TESTRAIL_RUN_NAME || "",
   }
 
   // Add optional properties only if they exist

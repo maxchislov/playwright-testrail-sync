@@ -50,7 +50,7 @@ export function generateTestComment(
     parts.push(`**RETRY:** ${result.retry}`)
   }
 
-  return parts.join(" | ")
+  return parts.join("\n")
 }
 
 /**
@@ -58,8 +58,10 @@ export function generateTestComment(
  */
 export function sanitizeForTestRail(input: string): string {
   return input
-    .replace(/[\r\n\t]/g, " ") // Replace newlines and tabs with spaces
-    .replace(/\s+/g, " ") // Replace multiple spaces with single space
+    .replace(/\r/g, "") // Remove carriage returns but keep newlines
+    .replace(/\t/g, "  ") // Replace tabs with 2 spaces
+    .replace(/\x1b\[[0-9;]*m/g, "") // Remove ANSI color codes (like [2m, [22m, etc.)
+    .replace(/[^\S\n]+/g, " ") // Replace multiple spaces (but not newlines) with single space
     .trim()
     .substring(0, 1000) // Limit length
 }
@@ -88,7 +90,7 @@ export function formatDuration(milliseconds: number): string {
 /**
  * Generate run name with timestamp
  */
-export function generateRunName(baseName?: string): string {
+export function generatetestRunName(baseName?: string): string {
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-").split("T")[0]
   const time = new Date().toTimeString().split(" ")[0]
 

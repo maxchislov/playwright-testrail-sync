@@ -13,11 +13,6 @@ export function generateTestCommentWithMetadata(
   test: TestCase,
   result: TestResult
 ): string {
-  // Handle skipped tests with a clear comment
-  if (result.status === "skipped") {
-    return "**TEST STATUS:** Skipped | **REASON:** Test was skipped during execution | **STATUS:** Blocked in TestRail"
-  }
-
   const comment = generateTestComment(
     result,
     true, // include duration
@@ -30,7 +25,7 @@ export function generateTestCommentWithMetadata(
       `**TEST:** ${test.title}`,
       `**LOCATION:** ${test.location.file} Line ${test.location.line}, Column ${test.location.column}`,
     ]
-    return `${comment} | **METADATA:** ${metadata.join(" | ")}`
+    return `${comment}\n**METADATA:**\n${metadata.join("\n")}`
   }
 
   return comment
@@ -41,9 +36,22 @@ export function generateTestCommentWithMetadata(
  * TestRail expects elapsed time in seconds as a string
  */
 export function formatElapsedTime(duration?: number): string {
-  if (!duration) return "1"
+  if (!duration) return "1s"
 
   const totalSeconds = Math.floor(duration / 1000)
   // Ensure at least 1 second for very fast tests
-  return Math.max(1, totalSeconds).toString()
+  const seconds = Math.max(1, totalSeconds)
+
+  // Format as TestRail expects: "Xs" for seconds, "Xm Ys" for minutes
+  if (seconds < 60) {
+    return `${seconds}s`
+  } else {
+    const minutes = Math.floor(seconds / 60)
+    const remainingSeconds = seconds % 60
+    if (remainingSeconds === 0) {
+      return `${minutes}m`
+    } else {
+      return `${minutes}m ${remainingSeconds}s`
+    }
+  }
 }

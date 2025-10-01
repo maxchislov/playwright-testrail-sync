@@ -20,6 +20,15 @@ export async function handleTestBegin(
 ): Promise<void> {
   logger.info("Test execution started")
 
+  // Log TestRail run information early
+  if (options.testRail.runId) {
+    logger.info(`Using existing TestRail runId: ${options.testRail.runId}`)
+    state.runId = options.testRail.runId
+  } else {
+    // We'll create the run later, but log the intention early
+    logger.info("Creating new TestRail run...")
+  }
+
   // Validate configuration
   const validation = validateTestRailConfig(options.testRail)
   logger.logConfigValidation(validation.isValid, validation.errors)
@@ -56,9 +65,6 @@ export async function handleTestBegin(
 
   // Create or use existing TestRail run
   if (options.testRail.runId) {
-    logger.info(`Using existing TestRail runId: ${options.testRail.runId}`)
-    state.runId = options.testRail.runId
-
     if (options.validation?.validateRunId) {
       try {
         await apiClient.getRun(options.testRail.runId)
@@ -82,7 +88,7 @@ export async function handleTestBegin(
     try {
       const run = await apiClient.createRun(options.testRail)
       state.runId = run.id
-      logger.info(`Creating new Test Run: ${run.id}`)
+      logger.info(`Created new TestRail run: ${run.id}`)
     } catch (error: any) {
       logger.verboseApiCall("Failed to create TestRail run", error)
       if (options.validation?.strictMode) {

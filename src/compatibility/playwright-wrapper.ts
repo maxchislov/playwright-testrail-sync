@@ -5,7 +5,11 @@
 
 import { TestCase, TestResult } from "@playwright/test/reporter"
 import { PlaywrightTestRailSync } from "../reporter/playwright-testrail-sync"
-import { createReporterFromEnvironment } from "../factory"
+import {
+  createReporterFromEnvironment,
+  createReporterWithEnvOverride,
+} from "../factory"
+import { PlaywrightTestRailSyncOptions } from "../types"
 
 /**
  * Playwright-compatible reporter class
@@ -14,8 +18,12 @@ import { createReporterFromEnvironment } from "../factory"
 export class TestRailReporter {
   private reporter: PlaywrightTestRailSync
 
-  constructor() {
-    this.reporter = createReporterFromEnvironment()
+  constructor(options?: PlaywrightTestRailSyncOptions) {
+    if (options) {
+      this.reporter = createReporterWithEnvOverride(options)
+    } else {
+      this.reporter = createReporterFromEnvironment()
+    }
   }
 
   // Delegate all Playwright reporter methods to the TestRail reporter

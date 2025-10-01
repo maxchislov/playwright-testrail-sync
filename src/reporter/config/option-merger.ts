@@ -38,12 +38,6 @@ export function mergeWithDefaults(
       screenshotOnFailure: true,
       ...options.attachments,
     },
-    retry: {
-      enabled: true,
-      maxAttempts: 3,
-      delay: 1000,
-      ...options.retry,
-    },
     validation: {
       strictMode: true,
       validateCaseIds: true,

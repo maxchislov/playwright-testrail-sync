@@ -29,14 +29,7 @@ export async function uploadAttachment(
       filePath,
     })
 
-    if (options.retry?.enabled) {
-      await apiClient.retryApiCall(
-        () => apiClient.addAttachmentToCase(caseId, filePath, fileName),
-        options.retry.maxAttempts
-      )
-    } else {
-      await apiClient.addAttachmentToCase(caseId, filePath, fileName)
-    }
+    await apiClient.addAttachmentToCase(caseId, filePath, fileName)
 
     logger.verboseAttachment("Attachment uploaded successfully", {
       caseId,
@@ -68,14 +61,7 @@ export async function uploadAttachmentToResult(
       filePath,
     })
 
-    if (options.retry?.enabled) {
-      await apiClient.retryApiCall(
-        () => apiClient.addAttachmentToResult(resultId, filePath, fileName),
-        options.retry.maxAttempts
-      )
-    } else {
-      await apiClient.addAttachmentToResult(resultId, filePath, fileName)
-    }
+    await apiClient.addAttachmentToResult(resultId, filePath, fileName)
 
     logger.verboseAttachment("Attachment uploaded to result successfully", {
       resultId,

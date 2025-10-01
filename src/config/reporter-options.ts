@@ -8,7 +8,6 @@ import {
   parseTestRailConfig,
   parseLoggingConfig,
   parseAttachmentsConfig,
-  parseRetryConfig,
   parseValidationConfig,
 } from "./env-parser"
 
@@ -28,11 +27,6 @@ export function createReporterOptionsFromEnv(): PlaywrightTestRailSyncOptions {
   const attachments = parseAttachmentsConfig()
   if (attachments) {
     options.attachments = attachments
-  }
-
-  const retry = parseRetryConfig()
-  if (retry) {
-    options.retry = retry
   }
 
   const validation = parseValidationConfig()
@@ -63,11 +57,6 @@ export function createReporterOptionsWithTestRailConfig(
     options.attachments = attachments
   }
 
-  const retry = parseRetryConfig()
-  if (retry) {
-    options.retry = retry
-  }
-
   const validation = parseValidationConfig()
   if (validation) {
     options.validation = validation
@@ -92,11 +81,6 @@ export function createReporterOptionsWithLoggingConfig(
     options.attachments = attachments
   }
 
-  const retry = parseRetryConfig()
-  if (retry) {
-    options.retry = retry
-  }
-
   const validation = parseValidationConfig()
   if (validation) {
     options.validation = validation
@@ -119,11 +103,6 @@ export function createReporterOptionsWithAttachmentsConfig(
   const logging = parseLoggingConfig()
   if (logging) {
     options.logging = logging
-  }
-
-  const retry = parseRetryConfig()
-  if (retry) {
-    options.retry = retry
   }
 
   const validation = parseValidationConfig()

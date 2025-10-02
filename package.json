@@ -1,6 +1,6 @@
 {
   "name": "playwright-testrail-sync",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TestRail Integration for Playwright with comprehensive logging and error handling",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -54,7 +54,7 @@
     "playwright-report",
     "testrail",
     "playwright-testrail-sync",
-    "playwright-testrail-integration"    
+    "playwright-testrail-integration"
   ],
   "author": "Maxim Chislov <maxchisl@gmail.com>",
   "license": "MIT",

@@ -1,8 +1,3 @@
-/**
- * API module
- * Re-exports all API-related utilities
- */
-
 export { TestRailApiClient } from "./testrail-client"
 export {
   addAttachmentToResult,

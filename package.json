@@ -22,12 +22,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/maximchislov/playwright-testrail-sync.git"
+    "url": "git+https://github.com/maxchislov/playwright-testrail-sync.git"
   },
   "bugs": {
-    "url": "https://github.com/maximchislov/playwright-testrail-sync/issues"
+    "url": "https://github.com/maxchislov/playwright-testrail-sync/issues"
   },
-  "homepage": "https://github.com/maximchislov/playwright-testrail-sync#readme",
+  "homepage": "https://github.com/maxchislov/playwright-testrail-sync#readme",
   "keywords": [
     "playwright",
     "testrail",

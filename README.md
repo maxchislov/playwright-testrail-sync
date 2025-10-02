@@ -1,169 +1,255 @@
 # playwright-testrail-sync
 
-playwright-testrail-sync is a modern TypeScript reporter for Playwright Test that seamlessly integrates with TestRail. The reporter automatically creates TestRail Runs and adds test results by matching test case IDs, with comprehensive logging and error handling.
+playwright-testrail-sync is a flexible TypeScript integration for Playwright Test that connects with TestRail. The integration automatically creates TestRail Runs and adds test results by matching test case IDs, featuring clean logging, automatic screenshot and video uploads, and comprehensive error handling.
 
 ## Installation
 
 ```bash
+# Using npm
 npm install playwright-testrail-sync
+
+# Using yarn
+yarn add playwright-testrail-sync
 ```
 
 ## Prerequisites
 
-To use TestRail Reporter, you will need to set up the following environment variables:
+Before getting started, ensure you have the following:
 
-```
-**Required:**
-TESTRAIL_HOST: TestRail instance domain name e.g https://testrail.instance.io
-TESTRAIL_USERNAME: TestRail email 
-TESTRAIL_PASSWORD: TestRail API key (Generate this or use an existing one from the 'My Settings' page on your TestRail instance)
-TESTRAIL_PROJECT_ID: TestRail project ID where test runs and results will be added
-TESTRAIL_SUITE_ID: The TestRail suite ID associated with the test cases
+### 🔑 **TestRail Access**
+- Active TestRail account with API access
+- TestRail project and suite IDs
+- API key generated from TestRail settings
 
-**Optional:**
-TESTRAIL_RUN_NAME: The name of the TestRail test run. If not provided, defaults to "Test Run - YYYY-MM-DD HH:MM:SS" format
-TESTRAIL_VERBOSE_LOGGING: Set to true to enable detailed logging for debugging (default: false)
-TESTRAIL_RUN_ID: Use existing TestRail run instead of creating new one
+### ⚙️ **Environment Setup**
+Configure these environment variables in your system or `.env` file:
 
-### Verbose Logging
+| Variable | Required | Description | Example |
+|----------|----------|-------------|---------|
+| `TESTRAIL_HOST` | ✅ | Your TestRail instance URL | `https://yourcompany.testrail.io` |
+| `TESTRAIL_USERNAME` | ✅ | TestRail email address | `your-email@company.com` |
+| `TESTRAIL_PASSWORD` | ✅ | TestRail API key | `abc123def456` |
+| `TESTRAIL_PROJECT_ID` | ✅ | TestRail project ID | `1` |
+| `TESTRAIL_SUITE_ID` | ✅ | TestRail suite ID | `1` |
+| `TESTRAIL_RUN_NAME` | ❌ | Test run name template | `"Playwright Test Run"` |
+| `TESTRAIL_RUN_ID` | ❌ | Use existing run (optional) | `12345` |
+| `TESTRAIL_VERBOSE_LOGGING` | ❌ | Enable debug logging | `true` |
+| `TESTRAIL_SCREENSHOT_ON_FAILURE` | ❌ | Auto-screenshot on test failure | `true` |
+| `TESTRAIL_UPLOAD_VIDEOS` | ❌ | Upload test videos to TestRail | `false` |
 
-You can enable detailed logging in two ways:
+> **💡 Advanced Configuration**: For more detailed settings like logging levels, attachment settings, and validation modes, use the [Programmatic Configuration](#programmatic-configuration) in your `playwright.config.ts` file.
 
-**Option 1: Environment Variable (Recommended for CI/CD)**
-```bash
-TESTRAIL_VERBOSE_LOGGING=true yarn test
-```
+### 📋 **Getting Your TestRail IDs**
 
-**Option 2: Environment File (Recommended for Development)**
-```bash
-# Create .env file in your project root
-echo "TESTRAIL_VERBOSE_LOGGING=true" >> .env
-```
+1. **Project ID**: Found in your TestRail URL: `/index.php?/projects/overview/1` → ID is `1`
+2. **Suite ID**: Navigate to your project → Test Suites → Click on suite → URL shows the ID
+3. **API Key**: Go to TestRail → My Settings → API Keys → Generate new key
 
-Additionally, you may provide the TESTRAIL_RUN_ID environment variable to use an existing TestRail test run instead of creating a new one.
+## Quick Start
 
-## Configuration
+### 1. Configure Playwright
 
-### Test Run Names
+Add the TestRail integration to your `playwright.config.ts`:
 
-You can customize the TestRail test run name using the `TESTRAIL_RUN_NAME` environment variable:
-
-**Default behavior:**
-- If `TESTRAIL_RUN_NAME` is not set, runs will be named: `Test Run - 2025-01-30 14:30:25`
-
-**Custom run names:**
-```bash
-# Static name
-export TESTRAIL_RUN_NAME="My Custom Test Run"
-
-# Dynamic name with timestamp (recommended)
-export TESTRAIL_RUN_NAME="E2E Tests - $(date '+%Y-%m-%d %H:%M:%S')"
-
-# CI/CD pipeline example
-export TESTRAIL_RUN_NAME="Build #${BUILD_NUMBER} - ${BRANCH_NAME}"
-```
-
-**Examples:**
-- `Test Run - 2025-01-30 14:30:25` (default)
-- `E2E Tests - 2025-01-30 14:30:25` (custom)
-- `Build #123 - main` (CI/CD)
-- `Nightly Tests - 2025-01-30` (scheduled)
-
-## Usage
-
-1. Add the TestRailReporter instance to the reporters array in your Playwright Test configuration file ```playwright.config.ts```
-
-**Basic Usage:**
 ```typescript
-const config: PlaywrightTestConfig = {
-  reporter: [
-    ["list"],
-    ["playwright-testrail-sync"]
-  ]
-  // ...
-};
+import { defineConfig } from '@playwright/test'
 
-export default config;
+export default defineConfig({
+  reporter: [
+    ['html'],
+    ['playwright-testrail-sync']
+  ],
+  // ... your other config
+})
 ```
 
-**With Environment Variables:**
+### 2. Add Test Case IDs
+
+Include TestRail case IDs in your test titles using the `C12345` format:
+
 ```typescript
-const config: PlaywrightTestConfig = {
+// Single case ID
+test('C12345: User login with valid credentials', async ({ page }) => {
+  // Your test code
+})
+
+// Multiple case IDs
+test('C12345 C12346 C12347: Complex user workflow', async ({ page }) => {
+  // Your test code
+})
+```
+
+### 3. Run Your Tests
+
+Execute your tests and watch the magic happen:
+
+```bash
+# Using npm
+npx playwright test
+
+# Using yarn
+yarn playwright test
+```
+
+## Features
+
+### 🚀 **Automatic Test Run Management**
+- Creates new TestRail runs automatically
+- Links test results to existing runs
+- Handles run naming with timestamps
+
+### 📊 **Smart Test Case Matching**
+- Extracts case IDs from test titles (`C12345` format)
+- Supports multiple case IDs per test
+- Validates case existence before upload
+
+### 📸 **Rich Media Support**
+- Automatic screenshot capture on failures
+- Video recording integration
+- Log file attachments
+- Custom file uploads
+
+### 🔍 **Advanced Logging**
+- Clean, structured log output
+- Verbose mode for debugging
+- Error tracking and reporting
+- Performance metrics
+
+### ⚙️ **Flexible Configuration**
+- Environment variable configuration
+- Programmatic options
+- Custom run naming
+- Attachment filtering
+
+## Configuration Options
+
+
+### Programmatic Configuration
+
+```typescript
+// playwright.config.ts
+export default defineConfig({
   reporter: [
-    ["list"],
-    ["playwright-testrail-sync"]
+    ['html'],
+    ['playwright-testrail-sync', {
+      // TestRail connection settings
+      testRail: {
+        host: 'https://your-instance.testrail.io',
+        username: 'your-email@company.com',
+        password: 'your-api-key',
+        projectId: 1,
+        suiteId: 1,
+        testRunName: 'My Test Run', // Optional, otherwise uses a default name: Test Run - Date/Time stamp
+        runId: 12345, // Optional: use existing run
+        assignedToId: 1, // Optional: assign to user
+        milestoneId: 1, // Optional: associate with milestone
+        refs: 'v1.2.3', // Optional: test run references
+      },
+      
+      // Logging configuration
+      logging: {
+        level: 'info', // debug, info, warn, error
+        verbose: true,
+      },
+      
+      // Attachment settings
+      attachments: {
+        enabled: true,
+        maxSize: 10, // MB
+        screenshotOnFailure: true,
+        uploadVideos: true,
+        allowedTypes: ['png', 'jpg', 'mp4', 'webm']
+      },
+      
+      
+      // Validation settings
+      validation: {
+        strictMode: true,
+        validateCaseIds: true,
+        validateRunId: true
+      }
+    }]
   ]
-  // ...
-};
-
-export default config;
+})
 ```
 
-Then set your environment variables:
-```bash
-export TESTRAIL_VERBOSE_LOGGING=true
-export TESTRAIL_LOG_LEVEL=debug
-```
+### 🔄 **Configuration Priority**
 
-2. In your test files, add TestRail test case IDs to the test case names using the following format: C12345. 
-
-*Example:*
-
-```
-test("C12345: Login with valid credentials should succeed", async ({ page }) => {
-    // ...
-});
-```
-
-or if you need to pass multiple case ids:
-
-```
-test("C12345 C12346 C12347 Login with valid credentials should succeed", async ({ page }) => {
-  // ...
-});
-```
-
-4. When you execute your tests, you should see this output logs on your terminal:
-
-```
-[playwright-testrail-sync]: No Existing 'TESTRAIL_RUN_ID' provided by user... 
-[playwright-testrail-sync]: Automatically creating a run... (If you did not provide a run ID)
-[playwright-testrail-sync]: New TestRail run has been created: https://<testrail-host>/index.php?/runs/view/<run-id>
-[playwright-testrail-sync]: Matched Test Case ID: 12345
-[playwright-testrail-sync]: Updating test status for the following TestRail Run ID: <run-id>
-[playwright-testrail-sync]: Updated test results for Test Run: https://<testrail-host>/index.php?/runs/view/<run-id>
-
-```
-5. Test Run and test case results should be updated
-
-## Video Attachments
-
-By default, the reporter uploads only screenshots and logs to TestRail for optimal viewing experience. Videos are disabled by default because TestRail doesn't support native video playback - users would need to download the video files to view them.
-
-### To Enable Video Uploads
-
-If you want to upload video attachments to TestRail, set the following environment variable:
+**Environment variables always take precedence** over configuration file settings:
 
 ```bash
-TESTRAIL_UPLOAD_VIDEOS=true
+# Environment variables override config file
+export TESTRAIL_PASSWORD="different-password"
+export TESTRAIL_VERBOSE_LOGGING="true"
 ```
 
-**Important Notes:**
-- Videos uploaded to TestRail require users to **download the files** to view them
-- TestRail doesn't support inline video playback
-- Video files are larger and will increase upload time
-- Consider using screenshots for better TestRail viewing experience
+This allows you to:
+- **Override secrets** without changing code
+- **Use different settings** per environment  
+- **Keep sensitive data** in environment variables
 
-### Video File Support
+## Test Case ID Format
 
-When enabled, the reporter supports these video formats:
-- `.webm` (Playwright default)
-- `.mp4`
-- `.avi` 
-- `.mov`
+The integration recognizes TestRail case IDs in test titles using the `C` prefix:
 
-Note:
-The default behaviour is to include all test cases in the automatically generate test run. If you prefer to select specific tests cases, then manually create the run on TestRail, select the relevant test cases and pass the run id to the ```TESTRAIL_RUN_ID``` environment variable
+```typescript
+// ✅ Valid formats
+test('C12345: Test description', () => {})
+test('C12345 C12346: Multiple cases', () => {})
+test('Login C12345 should work', () => {})
+test('C12345-C12346-C12347: Complex test', () => {})
+
+// ❌ Invalid formats
+test('12345: Missing C prefix', () => {})
+test('TC12345: Wrong prefix', () => {})
+```
+
+## Output Examples
+
+### Successful Test Run
+
+```
+[Playwright-TestRail-Sync] info: Test execution started 
+[Playwright-TestRail-Sync] info: Creating new TestRail run... 
+[Playwright-TestRail-Sync] info: Created new TestRail run: 12345 
+[Playwright-TestRail-Sync] info: Test passed: C12345 should login with valid credentials 
+[Playwright-TestRail-Sync] info: Test passed: C12346 should display user dashboard
+[Playwright-TestRail-Sync] info: Test passed: C12347 should logout successfully  
+[Playwright-TestRail-Sync] info: TestRail sync completed 
+[Playwright-TestRail-Sync] info: testRailUrl: https://your-instance.testrail.io/index.php?/runs/view/12345 
+```
+
+## Error Handling
+
+The integration provides comprehensive error handling:
+
+- **Invalid TestRail credentials** → Clear error messages with setup instructions
+- **Missing test case IDs** → Warnings for tests without case IDs
+- **Network failures** → Clear error messages with actionable guidance
+- **Invalid case IDs** → Validation before upload attempts
+- **Attachment failures** → Graceful degradation without stopping tests
+
+## Troubleshooting
+
+### Common Issues
+
+**Issue**: `Configuration validation failed: TESTRAIL_HOST is required`
+**Solution**: Ensure all required environment variables are set
+
+**Issue**: `TestRail case not found: C12345`
+**Solution**: Verify the case ID exists in your TestRail project
+
+**Issue**: `Failed to upload results: Invalid status`
+**Solution**: Check that your TestRail instance supports the status being used
+
+### Debug Mode
+
+Enable verbose logging to troubleshoot issues:
+
+```bash
+TESTRAIL_VERBOSE_LOGGING=true npx playwright test
+```
 
 ## License
-This project is licensed under the [MIT License](/README.md)
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

@@ -32,6 +32,9 @@
     "playwright",
     "testrail",
     "report",
+    "upload",
+    "screenshots",
+    "videos",
     "sync",
     "typescript",
     "testing",
@@ -48,7 +51,10 @@
     "end-to-end-testing",
     "test-sync",
     "testrail-integration",
-    "playwright-reporter"
+    "playwright-report",
+    "testrail",
+    "playwright-testrail-sync",
+    "playwright-testrail-integration"    
   ],
   "author": "Maxim Chislov <maxchisl@gmail.com>",
   "license": "MIT",

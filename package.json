@@ -1,7 +1,7 @@
 {
   "name": "playwright-testrail-sync",
   "version": "1.0.0",
-  "description": "Modern TypeScript TestRail reporter for Playwright with comprehensive logging and error handling",
+  "description": "TestRail Integration for Playwright with comprehensive logging and error handling",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [

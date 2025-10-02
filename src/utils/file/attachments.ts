@@ -11,7 +11,18 @@ import { checkFileAccess, getFileSize } from "./access"
 export async function validateAttachmentFile(
   filePath: string,
   maxSizeMB: number = 10,
-  allowedTypes: string[] = ["png", "jpg", "jpeg", "gif", "txt", "log"]
+  allowedTypes: string[] = [
+    "png",
+    "jpg",
+    "jpeg",
+    "gif",
+    "txt",
+    "log",
+    "webm",
+    "mp4",
+    "avi",
+    "mov",
+  ]
 ): Promise<{ isValid: boolean; errors: string[] }> {
   const errors: string[] = []
 

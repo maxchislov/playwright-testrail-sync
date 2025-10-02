@@ -43,8 +43,6 @@ export function generateTestComment(
     }
   }
 
-  // Screenshots are provided directly as attachments, no need to include in text
-
   // Add retry information if available
   if (result.retry !== undefined) {
     parts.push(`**RETRY:** ${result.retry}`)
@@ -85,18 +83,4 @@ export function formatDuration(milliseconds: number): string {
   } else {
     return `${seconds}s`
   }
-}
-
-/**
- * Generate run name with timestamp
- */
-export function generatetestRunName(baseName?: string): string {
-  const timestamp = new Date().toISOString().replace(/[:.]/g, "-").split("T")[0]
-  const time = new Date().toTimeString().split(" ")[0]
-
-  if (baseName) {
-    return `${baseName} - ${timestamp} ${time}`
-  }
-
-  return `Playwright Test Run - ${timestamp} ${time}`
 }

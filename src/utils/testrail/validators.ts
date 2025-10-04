@@ -24,18 +24,14 @@ export function validateTestRailConfig(config: any): {
     errors.push("TESTRAIL_USERNAME is required")
   }
 
-  if (!config.password) {
-    errors.push("TESTRAIL_PASSWORD is required")
+  if (!config.apiKey && !config.password) {
+    errors.push("TESTRAIL_API_KEY is required")
   }
 
   if (!config.projectId) {
     errors.push("TESTRAIL_PROJECT_ID is required")
   } else if (isNaN(Number(config.projectId))) {
     errors.push("TESTRAIL_PROJECT_ID must be a valid number")
-  }
-
-  if (!config.suiteId) {
-    errors.push("TESTRAIL_SUITE_ID is required")
   }
 
   return {

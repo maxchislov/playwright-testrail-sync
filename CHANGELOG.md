@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2025-10-04
+
+### 🚀 **Major New Features**
+
+#### **Automatic Test Suite Management**
+- **Smart test suite detection** - Automatically finds existing suites by name
+- **Auto-create test suites** - Creates new suites when none exist
+- **Suite validation** - Verifies configured suite IDs exist in TestRail
+- **Flexible suite naming** - Uses configurable suite names with fallbacks
+
+#### **Intelligent Test Case Management**
+- **Smart test case matching** - Uses fuzzy matching to find existing test cases
+- **Auto-create missing test cases** - Creates new cases when none exist
+- **Multiple matching strategies** - Exact, normalized, fuzzy, and partial matching
+- **Confidence-based matching** - Uses similarity scores to determine best matches
+- **Test case mapping** - Maintains mapping between Playwright tests and TestRail cases
+
+#### **Automatic Section Organization**
+- **Folder-based section creation** - Creates sections based on test file folders
+- **Smart section management** - Reuses existing sections or creates new ones
+- **Hierarchical organization** - Groups test cases by their folder structure
+- **Section validation** - Ensures sections exist before creating test cases
+
+#### **Enhanced Attachment Handling**
+- **Default allow-all file types** - Allows all attachments by default for maximum flexibility
+- **User-configurable restrictions** - Optional `allowedTypes` configuration to restrict specific file types
+- **File extension-based detection** - More reliable video file detection using extensions
+- **Smart video handling** - Configurable video upload with `uploadVideos` setting
+
+#### **API Key Support & Backward Compatibility**
+- **Added `apiKey` configuration** as the recommended authentication method
+- **Maintained backward compatibility** with existing `password` configuration
+- **Updated validation logic** to support both `TESTRAIL_API_KEY` and `TESTRAIL_PASSWORD`
+
 ## [1.0.0] - 2025-10-02
 
 ### Added

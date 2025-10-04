@@ -3,7 +3,12 @@
  * Comprehensive reporter with advanced features and error handling
  */
 
-import { Reporter, TestCase, TestResult } from "@playwright/test/reporter"
+import {
+  Reporter,
+  TestCase,
+  TestResult,
+  Suite,
+} from "@playwright/test/reporter"
 import {
   PlaywrightTestRailSyncOptions,
   TestRailResultData,
@@ -48,17 +53,57 @@ export class PlaywrightTestRailSync implements Reporter {
   /**
    * Called when test execution begins
    */
-  async onBegin(): Promise<void> {
-    await handleTestBegin(this.options, this.state, this.apiClient, this.logger)
+  async onBegin(config: any, suite: Suite): Promise<void> {
+    // Extract all tests from the suite
+    const allTests: TestCase[] = []
+    this.extractTestsFromSuite(suite, allTests)
+
+    await handleTestBegin(
+      this.options,
+      this.state,
+      this.apiClient,
+      this.logger,
+      allTests
+    )
+  }
+
+  /**
+   * Recursively extracts all tests from a suite
+   */
+  private extractTestsFromSuite(suite: Suite, tests: TestCase[]): void {
+    // Add tests from current suite
+    tests.push(...suite.tests)
+
+    // Recursively process child suites
+    for (const childSuite of suite.suites) {
+      this.extractTestsFromSuite(childSuite, tests)
+    }
   }
 
   /**
    * Called when a test ends
    */
-  onTestEnd(test: TestCase, result: TestResult): void {
+  async onTestEnd(test: TestCase, result: TestResult): Promise<void> {
+    // Wait for test case mapping to be available before processing test end
+    if (!this.state.testCaseMapping || this.state.testCaseMapping.size === 0) {
+      // Wait up to 10 seconds for mapping to be available
+      let attempts = 0
+      const maxAttempts = 20
+      while (
+        (!this.state.testCaseMapping ||
+          this.state.testCaseMapping.size === 0) &&
+        attempts < maxAttempts
+      ) {
+        await new Promise(resolve => setTimeout(resolve, 500))
+        attempts++
+      }
+    }
+
     // Process test end asynchronously and track the promise
     const testEndPromise = this.processTestEnd(test, result).catch(error => {
-      this.logger.error("Error in processTestEnd", error)
+      const errorMessage =
+        error instanceof Error ? error.message : String(error)
+      this.logger.error(`Error in processTestEnd: ${errorMessage}`)
     })
     this.pendingTestEndPromises.push(testEndPromise)
   }

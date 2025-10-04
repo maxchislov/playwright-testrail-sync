@@ -46,19 +46,40 @@ export async function processTestEnd(
         break
     }
 
-    // Extract TestRail case IDs from test title
-    const extractedIds = extractTestCaseIds(test.title)
+    // Get TestRail case IDs - use mapping if available, otherwise extract from title
+    let caseIds: number[] = []
 
-    if (extractedIds.ids.length === 0) {
-      logger.warn(
-        `No TestRail case ID for test "${test.title}" - results for this test will not be uploaded`
-      )
-      return
+    // Create unique key using file path and test title
+    const uniqueKey = `${test.location.file}:${test.title}`
+    if (state.testCaseMapping && state.testCaseMapping.has(uniqueKey)) {
+      // Use the auto-created test case ID from mapping
+      const mappedId = state.testCaseMapping.get(uniqueKey)
+      if (mappedId) {
+        caseIds = [mappedId]
+      }
+    } else {
+      // Fallback to extracting from test title (legacy behavior)
+      const extractedIds = extractTestCaseIds(test.title)
+      caseIds = extractedIds.ids
+
+      if (extractedIds.ids.length === 0) {
+        logger.warn(
+          `No TestRail Case ID for test "${test.title}" - results for this test will not be uploaded`
+        )
+        return
+      }
+
+      if (!extractedIds.valid) {
+        logger.warn(
+          `Invalid TestRail Case ID for test "${test.title}" - results for this test will not be uploaded`
+        )
+        return
+      }
     }
 
-    if (!extractedIds.valid) {
+    if (caseIds.length === 0) {
       logger.warn(
-        `Invalid TestRail case ID for test "${test.title}" - results for this test will not be uploaded`
+        `No TestRail Case ID for test "${test.title}" - results for this test will not be uploaded`
       )
       return
     }
@@ -73,7 +94,7 @@ export async function processTestEnd(
     logger.logTestExecution(test.title, result.status)
 
     // Process each case ID
-    for (const caseId of extractedIds.ids) {
+    for (const caseId of caseIds) {
       try {
         // Validate that the case exists in TestRail
         try {
@@ -129,8 +150,10 @@ export async function processTestEnd(
       }
     }
   } catch (error: any) {
-    logger.error(`Error in onTestEnd for test "${test.title}":`, error)
-    const errorMessage = error.message || error.error || "Unknown error"
+    const errorMessage = error instanceof Error ? error.message : String(error)
+    logger.error(
+      `Failed to process test results for "${test.title}": ${errorMessage}`
+    )
     state.errors.push(`Error processing test ${test.title}: ${errorMessage}`)
   }
 }

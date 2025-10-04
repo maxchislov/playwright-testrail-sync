@@ -23,19 +23,9 @@ export function mergeWithDefaults(
     attachments: {
       enabled: true,
       maxSize: 10,
-      allowedTypes: [
-        "png",
-        "jpg",
-        "jpeg",
-        "gif",
-        "txt",
-        "log",
-        "webm",
-        "mp4",
-        "avi",
-        "mov",
-      ],
+      // allowedTypes: undefined by default - allows all file types
       screenshotOnFailure: true,
+      uploadVideos: false, // Default: don't upload videos (performance optimization)
       ...options.attachments,
     },
     validation: {

@@ -23,6 +23,8 @@ export function getContentType(filePath: string): string {
     mp4: "video/mp4",
     avi: "video/x-msvideo",
     mov: "video/quicktime",
+    zip: "application/zip",
+    md: "text/markdown",
   }
 
   return contentTypes[extension || ""] || "application/octet-stream"

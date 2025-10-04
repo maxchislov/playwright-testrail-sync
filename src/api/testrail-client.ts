@@ -43,7 +43,7 @@ export class TestRailApiClient implements HttpClient {
       },
       auth: {
         username: this.config.username,
-        password: this.config.password,
+        password: this.config.apiKey || this.config.password || "",
       },
     })
 
@@ -155,11 +155,10 @@ export class TestRailApiClient implements HttpClient {
       name:
         config.testRunName && config.testRunName.trim() !== ""
           ? config.testRunName
-          : `Playwright Test Run - ${new Date().toISOString()}`,
-      description:
-        "Automated test run created by TestRail Integration for Playwright",
+          : "Playwright Test Run",
+      description: "Automated test run created by PlaywrightTestRailSync",
       suite_id: config.suiteId,
-      include_all: true,
+      include_all: !config.caseIds || config.caseIds.length === 0,
       case_ids: config.caseIds,
       milestone_id: config.milestoneId,
       assignedto_id: config.assignedToId,

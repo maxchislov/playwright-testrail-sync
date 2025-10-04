@@ -11,11 +11,31 @@ import { validateAttachmentFile } from "../../utils"
  * Focus on screenshots and logs for better TestRail viewing experience
  */
 export function isRelevantAttachment(
-  attachment: any,
+  attachment: { name?: string; path?: string },
   options: PlaywrightTestRailSyncOptions
 ): boolean {
   const name = attachment.name?.toLowerCase() || ""
   const path = attachment.path?.toLowerCase() || ""
+  const filePath = path || name
+
+  // Check if this is a video file by extension
+  const videoExtensions = [
+    ".mp4",
+    ".webm",
+    ".avi",
+    ".mov",
+    ".mkv",
+    ".flv",
+    ".wmv",
+    ".m4v",
+  ]
+  const fileExtension = filePath.substring(filePath.lastIndexOf("."))
+  const isVideo = videoExtensions.includes(fileExtension)
+
+  // If it's a video and uploadVideos is false/undefined, reject it
+  if (isVideo && !options.attachments?.uploadVideos) {
+    return false
+  }
 
   // Always include screenshots and logs
   const isScreenshotOrLog =
@@ -27,8 +47,6 @@ export function isRelevantAttachment(
     path.includes("log")
 
   // Include videos only if explicitly enabled
-  const isVideo = name.includes("video") || path.includes("video")
-
   if (isVideo && options.attachments?.uploadVideos) {
     return true
   }
@@ -46,17 +64,6 @@ export async function validateAttachment(
   return await validateAttachmentFile(
     filePath,
     options.attachments?.maxSize,
-    options.attachments?.allowedTypes || [
-      "png",
-      "jpg",
-      "jpeg",
-      "gif",
-      "txt",
-      "log",
-      "webm",
-      "mp4",
-      "avi",
-      "mov",
-    ]
+    options.attachments?.allowedTypes // Only restrict if user explicitly provides allowedTypes
   )
 }

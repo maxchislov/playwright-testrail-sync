@@ -35,11 +35,12 @@ export async function uploadAttachment(
       caseId,
       filePath,
     })
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : String(error)
     logger.error("Failed to upload attachment", {
       caseId,
       filePath,
-      error: error.message,
+      error: errorMessage,
     })
   }
 }
@@ -67,11 +68,12 @@ export async function uploadAttachmentToResult(
       resultId,
       filePath,
     })
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : String(error)
     logger.error("Failed to upload attachment to result", {
       resultId,
       filePath,
-      error: error.message,
+      error: errorMessage,
     })
   }
 }
@@ -122,11 +124,13 @@ export async function uploadAttachmentsToResult(
         apiClient,
         logger
       )
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const errorMessage =
+        error instanceof Error ? error.message : String(error)
       logger.error("Error handling attachment for result", {
         resultId,
         attachment: attachment.name,
-        error: error.message,
+        error: errorMessage,
       })
     }
   }

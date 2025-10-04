@@ -8,9 +8,22 @@ import { TestRailApiError } from "../types"
 /**
  * Handle and transform API errors
  */
-export function handleApiError(error: any): TestRailApiError {
-  if (error.response) {
-    const status = error.response.status
+export function handleApiError(error: unknown): TestRailApiError {
+  // Type guard for API error with response
+  if (
+    error &&
+    typeof error === "object" &&
+    error !== null &&
+    "response" in error
+  ) {
+    const apiError = error as {
+      response: {
+        status: number
+        statusText: string
+        data?: { error?: string; details?: string }
+      }
+    }
+    const status = apiError.response.status
     let userFriendlyMessage = "API Error"
 
     // Provide user-friendly error messages for common issues
@@ -33,27 +46,29 @@ export function handleApiError(error: any): TestRailApiError {
         userFriendlyMessage = "TestRail server error - try again later"
         break
       default:
-        userFriendlyMessage = error.response.data?.error || "API Error"
+        userFriendlyMessage = apiError.response.data?.error || "API Error"
     }
 
     return {
       error: userFriendlyMessage,
-      details: error.response.data?.details || error.response.statusText,
+      details: apiError.response.data?.details || apiError.response.statusText,
       status: status,
-      response: error.response.data,
+      response: apiError.response.data,
     }
-  } else if (error.request) {
+  } else if (error && typeof error === "object" && "request" in error) {
+    const networkError = error as { request: unknown }
     return {
       error: "Network Error",
       details:
         "No response received from TestRail API - check your host URL and network connection",
       status: 0,
-      response: error.request,
+      response: networkError.request,
     }
   } else {
+    const message = error instanceof Error ? error.message : String(error)
     return {
       error: "Request Error",
-      details: error.message,
+      details: message,
       status: 0,
       response: null,
     }

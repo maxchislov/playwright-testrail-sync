@@ -8,6 +8,7 @@ import { TestRailAttachment } from "../types"
 import { TestRailLogger } from "../logging"
 import { generateFileName } from "./filename-generator"
 import { getContentType } from "./content-type-detector"
+import { TestRailApiClient } from "./testrail-client"
 
 /**
  * Add attachment to a test result
@@ -16,7 +17,7 @@ export async function addAttachmentToResult(
   resultId: number,
   filePath: string,
   fileName: string | undefined,
-  apiClient: any,
+  apiClient: TestRailApiClient,
   logger: TestRailLogger
 ): Promise<TestRailAttachment> {
   logger.verboseAttachment("Attachment Adding to result", {
@@ -65,7 +66,7 @@ export async function addAttachmentToResult(
     })
 
     return attachment
-  } catch (error: any) {
+  } catch (error: unknown) {
     logger.error("Failed to add attachment to result", error)
     throw error
   }
@@ -78,7 +79,7 @@ export async function addAttachmentToCase(
   caseId: number,
   filePath: string,
   fileName: string | undefined,
-  apiClient: any,
+  apiClient: TestRailApiClient,
   logger: TestRailLogger
 ): Promise<TestRailAttachment> {
   logger.verboseAttachment("Attachment Adding to case", {
@@ -113,7 +114,7 @@ export async function addAttachmentToCase(
     })
 
     return attachment
-  } catch (error: any) {
+  } catch (error: unknown) {
     logger.error("Failed to add attachment to case", error)
     throw error
   }

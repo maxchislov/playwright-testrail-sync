@@ -35,13 +35,23 @@ function parseEnvVar<T>(
  * Parse TestRail configuration from environment variables
  */
 export function parseTestRailConfig(): TestRailConfig {
+  // Support both TESTRAIL_API_KEY and TESTRAIL_PASSWORD for backward compatibility
+  const apiKey =
+    process.env.TESTRAIL_API_KEY || process.env.TESTRAIL_PASSWORD || ""
+
   const config: TestRailConfig = {
     host: process.env.TESTRAIL_HOST || "",
     username: process.env.TESTRAIL_USERNAME || "",
-    password: process.env.TESTRAIL_PASSWORD || "",
     projectId: parseEnvVar("TESTRAIL_PROJECT_ID", 0, "number"),
     suiteId: parseEnvVar("TESTRAIL_SUITE_ID", 0, "number"),
     testRunName: process.env.TESTRAIL_RUN_NAME || "",
+  }
+
+  // Set apiKey if available, otherwise fall back to password for backward compatibility
+  if (process.env.TESTRAIL_API_KEY) {
+    config.apiKey = apiKey
+  } else if (process.env.TESTRAIL_PASSWORD) {
+    config.password = apiKey
   }
 
   // Add optional properties only if they exist

@@ -1,2 +1,5 @@
 export * from "./test-execution"
+export * from "./test-execution-validator"
+export * from "./test-execution-setup"
+export * from "./test-run-manager"
 export * from "./test-processing"

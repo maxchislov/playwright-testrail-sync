@@ -11,9 +11,11 @@ import { TestRailResultData } from "./testrail-api"
 export interface TestRailConfig {
   host: string
   username: string
-  password: string
+  apiKey?: string
+  password?: string // Deprecated: use apiKey instead, kept for backward compatibility
   projectId: number
-  suiteId: number
+  suiteId?: number
+  suiteName?: string
   testRunName?: string
   runId?: number
   caseIds?: number[]
@@ -62,6 +64,7 @@ export interface ReporterState {
   failedTests: number
   skippedTests: number
   errors: string[]
+  testCaseMapping?: Map<string, number>
 }
 
 /**

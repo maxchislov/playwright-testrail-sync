@@ -11,18 +11,7 @@ import { checkFileAccess, getFileSize } from "./access"
 export async function validateAttachmentFile(
   filePath: string,
   maxSizeMB: number = 10,
-  allowedTypes: string[] = [
-    "png",
-    "jpg",
-    "jpeg",
-    "gif",
-    "txt",
-    "log",
-    "webm",
-    "mp4",
-    "avi",
-    "mov",
-  ]
+  allowedTypes?: string[] // Optional: if not provided, allow all file types
 ): Promise<{ isValid: boolean; errors: string[] }> {
   const errors: string[] = []
 
@@ -48,12 +37,14 @@ export async function validateAttachmentFile(
     )
   }
 
-  // Check file type
-  const extension = filePath.split(".").pop()?.toLowerCase()
-  if (extension && !allowedTypes.includes(extension)) {
-    errors.push(
-      `File type '${extension}' is not allowed. Allowed types: ${allowedTypes.join(", ")}`
-    )
+  // Check file type (only if allowedTypes is specified)
+  if (allowedTypes && allowedTypes.length > 0) {
+    const extension = filePath.split(".").pop()?.toLowerCase()
+    if (extension && !allowedTypes.includes(extension)) {
+      errors.push(
+        `File type '${extension}' is not allowed. Allowed types: ${allowedTypes.join(", ")}`
+      )
+    }
   }
 
   return {

@@ -27,8 +27,8 @@ export class TestRailReporter {
   }
 
   // Delegate all Playwright reporter methods to the TestRail reporter
-  async onBegin(): Promise<void> {
-    return this.reporter.onBegin()
+  async onBegin(config: any, suite: any): Promise<void> {
+    return this.reporter.onBegin(config, suite)
   }
 
   async onTestEnd(test: TestCase, result: TestResult): Promise<void> {

@@ -29,11 +29,11 @@ export function storeTestAttachments(
  */
 export async function uploadAttachmentsToResults(
   testAttachments: Array<{ caseId: number; result: TestResult }>,
-  state: any,
+  state: unknown,
   options: PlaywrightTestRailSyncOptions,
   apiClient: TestRailApiClient,
   logger: TestRailLogger,
-  getTestResultForCase: (caseId: number) => Promise<any>,
+  getTestResultForCase: (caseId: number) => Promise<unknown>,
   uploadAttachmentsToResult: (
     resultId: number,
     result: TestResult
@@ -47,17 +47,27 @@ export async function uploadAttachmentsToResults(
     try {
       // Get the test result ID for this case
       const testResult = await getTestResultForCase(caseId)
-      if (testResult) {
-        await uploadAttachmentsToResult(testResult.id, result)
+      if (
+        testResult &&
+        typeof testResult === "object" &&
+        testResult !== null &&
+        "id" in testResult
+      ) {
+        await uploadAttachmentsToResult(
+          (testResult as { id: number }).id,
+          result
+        )
       } else {
         logger.verbose("No test result found for case", {
           caseId,
         })
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const errorMessage =
+        error instanceof Error ? error.message : String(error)
       logger.error("Failed to upload attachments for case", {
         caseId,
-        error: error.message,
+        error: errorMessage,
       })
     }
   }
